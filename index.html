@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RondaGeo — Teste de Rádio HT</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-title { font-weight: 700; font-size: 1.05rem; }
+    .brand-sub { font-size: 0.8rem; color: #94a3b8; }
+    .pill {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
+    .kpi-val.red { color: var(--danger); }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .section-sub { font-size: 0.84rem; color: var(--muted); margin: 2px 0 0; }
+    .badge-count {
+      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input[type="date"], input[type="text"], input[type="password"] {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text);
+    }
+    .shift-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .shift-btn {
+      padding: 5px 10px; font-size: 0.78rem; border-radius: 6px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer; font-weight: 600;
+    }
+    .condos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 8px; }
+    .condo-btn {
+      border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px 8px;
+      cursor: pointer; text-align: center; transition: 0.12s ease;
+    }
+    .condo-btn .dot {
+      width: 22px; height: 22px; border-radius: 999px; margin: 0 auto 6px;
+      display: grid; place-items: center; border: 2px solid #cbd5e1; font-size: 0.75rem; font-weight: 800; color: transparent;
+    }
+    .condo-btn .name { font-size: 0.84rem; font-weight: 600; color: #1e293b; }
+    .condo-btn.selected { border-color: var(--danger); background: var(--danger-bg); }
+    .condo-btn.selected .dot { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .condo-btn.selected .name { color: #991b1b; }
+    .actions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+    .btn {
+      border: none; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { border: 1px solid var(--border); padding: 6px; text-align: center; }
+    thead th { background: #0f172a; color: #fff; vertical-align: bottom; }
+    th.vert { height: 118px; padding: 8px 4px; width: 38px; min-width: 38px; }
+    th.vert span {
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      white-space: nowrap; font-size: 0.74rem; font-weight: 600;
+    }
+    td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
+    .del-btn { background: none; border: none; color: #64748b; cursor: pointer; font-size: 0.95rem; }
+    .del-btn:hover { color: var(--danger); }
+    .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 18px; }
+    .lock-box { max-width: 420px; margin: 60px auto; }
+    .hide { display: none !important; }
+    .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 0.84rem; padding: 0; }
+    @media print {
+      .topbar, .no-print, .del-btn { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="container">
+    <div class="card lock-box">
+      <h2 style="margin:0 0 6px;">RondaGeo — Acesso do Cliente</h2>
+      <p class="section-sub" id="lockClientLabel">Sucesso Serviços de Tecnologia</p>
+      <div style="margin-top:14px;">
+        <label for="pinInput">Senha do condomínio</label>
+        <input id="pinInput" type="password" placeholder="Digite a senha" />
+      </div>
+      <div class="actions-bar" style="justify-content:flex-start;">
+        <button id="unlockBtn" class="btn btn-primary" type="button">Entrar</button>
+      </div>
+      <p id="lockError" class="kpi-sub" style="color:var(--danger);"></p>
+    </div>
+  </div>
+
+  <div id="appScreen" class="hide">
+    <header class="topbar">
+      <div>
+        <div class="brand-title" id="headerTitle">RondaGeo — Teste de Rádio HT</div>
+        <div class="brand-sub">Controle Digital de Chamadas | Sucesso Serviços de Tecnologia</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill">● Salvamento automático local</span>
+        <button id="lockBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Bloquear</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="grid-3">
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">Testes realizados</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+          <div class="kpi-sub">Chamadas registradas</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">Total de falhas (X)</div>
+          <div class="kpi-val red" id="kpiFalhas">0</div>
+          <div class="kpi-sub">Não atenderam ao rádio</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="kpi-label">Mais falhas no mês</div>
+          <div class="kpi-val" id="kpiTopCondo" style="font-size:1.25rem;">—</div>
+          <div class="kpi-sub" id="kpiTopCount">0 falha(s) no período</div>
+        </div>
+      </section>
+
+      <section class="card no-print">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Novo Registro de Teste de Rádio HT</h2>
+            <p class="section-sub">Toque nos condomínios que não atenderam a chamada para marcar com <strong>X</strong>.</p>
+          </div>
+          <span class="badge-count" id="selectedCount">0 selecionado</span>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="dataInput">Data</label>
+            <input id="dataInput" type="date" />
+          </div>
+          <div>
+            <label for="horaInput">Hora / Turno Rápido</label>
+            <input id="horaInput" type="text" value="20:00" placeholder="HH:MM" />
+            <div class="shift-row">
+              <button type="button" class="shift-btn" data-hora="04:00">04:00</button>
+              <button type="button" class="shift-btn" data-hora="14:00">14:00</button>
+              <button type="button" class="shift-btn" data-hora="20:00">20:00</button>
+            </div>
+          </div>
+          <div>
+            <label for="obsInput">Observação / Operador (opcional)</label>
+            <input id="obsInput" type="text" placeholder="Ex.: Operador Carlos — rádio com ruído" />
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-bottom:8px;">
+          <span class="kpi-label">Selecione os condomínios (18)</span>
+          <button type="button" class="link-btn" id="toggleAllBtn">Marcar / Limpar todos</button>
+        </div>
+
+        <div class="condos-grid" id="condosGrid"></div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn btn-primary" id="saveBtn">✓ Salvar Registro do Teste</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Histórico Mensal (Modelo Planilha)</h2>
+            <p class="section-sub">Condomínios que não atenderam as chamadas teste de rádio HT.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" class="no-print">
+            <button type="button" class="btn btn-soft" id="csvBtn">Exportar CSV (Excel)</button>
+            <button type="button" class="btn btn-soft" id="pdfBtn">Imprimir / Salvar PDF</button>
+            <button type="button" class="btn btn-danger-soft" id="resetBtn">Limpar exemplos / Apagar tudo</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        RondaGeo — Checklist de Rádio HT • Sucesso Serviços de Tecnologia
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const CONDOMINIOS = [
+      "Acácia", "Benne Sonanz", "Dalia", "Liberty", "Saint Etienne", "San Antonio",
+      "San Marco", "San Paolo", "San Pedro", "Santa Barbara", "Santa Clara", "Santa Marcel",
+      "Paradiso", "Piazza Del Sole", "Primula", "Santorino", "Verti Vita", "Vila Flores"
+    ];
+
+    const CLIENT_PINS = {
+      colina: "colina123"
+    };
+
+    const params = new URLSearchParams(location.search);
+    const clienteSlug = (params.get("cliente") || "colina").toLowerCase().replace(/[^a-z0-9_-]/g, "") || "colina";
+    const expectedPin = CLIENT_PINS[clienteSlug] || "colina123";
+    const STORAGE_KEY = `rondageo_ht_registros_${clienteSlug}`;
+    const AUTH_KEY = `rondageo_ht_auth_${clienteSlug}`;
+
+    const seedData = [
+      { id: 1, data: "2026-12-24", hora: "19:49", obs: "", falhas: ["Liberty", "Saint Etienne", "San Marco", "San Paolo", "Primula", "Santorino"] },
+      { id: 2, data: "2026-12-24", hora: "19:49", obs: "", falhas: ["Acácia"] },
+      { id: 3, data: "2026-12-18", hora: "14:00", obs: "", falhas: ["Acácia", "Dalia", "Liberty", "San Antonio", "Santa Marcel", "Santorino"] },
+      { id: 4, data: "2026-12-17", hora: "04:00", obs: "", falhas: ["San Marco", "San Paolo", "Santorino"] },
+      { id: 5, data: "2026-12-16", hora: "14:00", obs: "", falhas: ["Acácia", "San Paolo", "Santa Marcel", "Paradiso", "Primula", "Santorino"] },
+      { id: 6, data: "2026-12-16", hora: "04:00", obs: "", falhas: ["Benne Sonanz", "San Marco", "San Paolo"] }
+    ];
+
+    let registros = [];
+    let selecionados = new Set();
+
+    function carregarRegistros() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw === null) {
+        registros = structuredClone(seedData);
+        guardarRegistros();
+      } else {
+        try {
+          const parsed = JSON.parse(raw);
+          registros = Array.isArray(parsed) ? parsed : [];
+        } catch {
+          registros = [];
+        }
+      }
+    }
+
+    function guardarRegistros() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+    }
+
+    function formatDataCurta(iso) {
+      if (!iso || !iso.includes("-")) return iso || "";
+      const [, m, d] = iso.split("-");
+      return `${d}/${m}`;
+    }
+
+    function renderCondos() {
+      const grid = document.getElementById("condosGrid");
+      grid.innerHTML = "";
+      CONDOMINIOS.forEach((nome) => {
+        const isSel = selecionados.has(nome);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `condo-btn ${isSel ? "selected" : ""}`;
+        btn.innerHTML = `<div class="dot">${isSel ? "✕" : ""}</div><div class="name">${nome}</div>`;
+        btn.addEventListener("click", () => {
+          if (selecionados.has(nome)) selecionados.delete(nome);
+          else selecionados.add(nome);
+          renderCondos();
+          atualizarContador();
+        });
+        grid.appendChild(btn);
+      });
+      atualizarContador();
+    }
+
+    function atualizarContador() {
+      document.getElementById("selectedCount").textContent = `${selecionados.size} selecionado${selecionados.size === 1 ? "" : "s"}`;
+    }
+
+    function renderKPIs() {
+      const total = registros.length;
+      const contagem = Object.fromEntries(CONDOMINIOS.map((c) => [c, 0]));
+      let totalFalhas = 0;
+
+      registros.forEach((r) => {
+        (r.falhas || []).forEach((c) => {
+          if (Object.prototype.hasOwnProperty.call(contagem, c)) {
+            contagem[c] += 1;
+            totalFalhas += 1;
+          }
+        });
+      });
+
+      let topNome = "—";
+      let topQtd = 0;
+      for (const [nome, qtd] of Object.entries(contagem)) {
+        if (qtd > topQtd) {
+          topQtd = qtd;
+          topNome = nome;
+        }
+      }
+
+      document.getElementById("kpiTotal").textContent = String(total);
+      document.getElementById("kpiFalhas").textContent = String(totalFalhas);
+      document.getElementById("kpiTopCondo").textContent = topQtd > 0 ? topNome : "—";
+      document.getElementById("kpiTopCount").textContent = `${topQtd} falha(s) no período`;
+    }
+
+    function renderMatriz() {
+      const thead = document.getElementById("matrixHead");
+      const tbody = document.getElementById("matrixBody");
+
+      thead.innerHTML = `
+        <tr>
+          <th style="min-width:74px;">DATA</th>
+          <th style="min-width:66px;">HORA</th>
+          ${CONDOMINIOS.map((c) => `<th class="vert"><span>${c}</span></th>`).join("")}
+          <th style="min-width:64px;">AÇÕES</th>
+        </tr>
+      `;
+
+      if (registros.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${CONDOMINIOS.length + 3}" style="padding:18px;color:#64748b;">Sem registos guardados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = registros.map((r) => {
+        const setFalhas = new Set(r.falhas || []);
+        const cells = CONDOMINIOS.map((c) =>
+          setFalhas.has(c) ? `<td class="fail-cell">X</td>` : `<td></td>`
+        ).join("");
+        return `
+          <tr>
+            <td>${formatDataCurta(r.data)}</td>
+            <td>${r.hora || ""}</td>
+            ${cells}
+            <td><button type="button" class="del-btn" title="Excluir" data-id="${r.id}">🗑</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".del-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          registros = registros.filter((item) => item.id !== id);
+          guardarRegistros();
+          renderKPIs();
+          renderMatriz();
+        });
+      });
+    }
+
+    function exportarCSV() {
+      const header = ["Data", "Hora", "Observacao", ...CONDOMINIOS, "Total_Falhas"];
+      const rows = registros.map((r) => {
+        const setFalhas = new Set(r.falhas || []);
+        return [
+          r.data || "",
+          r.hora || "",
+          r.obs || "",
+          ...CONDOMINIOS.map((c) => (setFalhas.has(c) ? "X" : "")),
+          setFalhas.size
+        ];
+      });
+      const csv = [header, ...rows]
+        .map((line) => line.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"))
+        .join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `rondageo_${clienteSlug}_radio_ht.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function initApp() {
+      document.getElementById("headerTitle").textContent = `RondaGeo — Teste de Rádio HT (${clienteSlug.toUpperCase()})`;
+      document.getElementById("dataInput").value = new Date().toISOString().slice(0, 10);
+
+      document.querySelectorAll(".shift-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("horaInput").value = btn.dataset.hora;
+        });
+      });
+
+      document.getElementById("toggleAllBtn").addEventListener("click", () => {
+        if (selecionados.size === CONDOMINIOS.length) selecionados.clear();
+        else selecionados = new Set(CONDOMINIOS);
+        renderCondos();
+      });
+
+      document.getElementById("saveBtn").addEventListener("click", () => {
+        const data = document.getElementById("dataInput").value || new Date().toISOString().slice(0, 10);
+        const hora = document.getElementById("horaInput").value.trim() || "20:00";
+        const obs = document.getElementById("obsInput").value.trim();
+        registros.unshift({
+          id: Date.now(),
+          data,
+          hora,
+          obs,
+          falhas: Array.from(selecionados)
+        });
+        guardarRegistros();
+        selecionados.clear();
+        document.getElementById("obsInput").value = "";
+        renderCondos();
+        renderKPIs();
+        renderMatriz();
+      });
+
+      document.getElementById("csvBtn").addEventListener("click", exportarCSV);
+      document.getElementById("pdfBtn").addEventListener("click", () => window.print());
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (!confirm("Apagar todos os registos locais deste cliente?")) return;
+        registros = [];
+        guardarRegistros();
+        renderKPIs();
+        renderMatriz();
+      });
+
+      carregarRegistros();
+      renderCondos();
+      renderKPIs();
+      renderMatriz();
+    }
+
+    function setAuthState(isAuth) {
+      document.getElementById("lockScreen").classList.toggle("hide", isAuth);
+      document.getElementById("appScreen").classList.toggle("hide", !isAuth);
+      if (isAuth) initApp();
+    }
+
+    document.getElementById("lockClientLabel").textContent = `Cliente: ${clienteSlug.toUpperCase()} • Sucesso Serviços de Tecnologia`;
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === expectedPin) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        document.getElementById("lockError").textContent = "";
+        setAuthState(true);
+      } else {
+        document.getElementById("lockError").textContent = "Senha inválida.";
+      }
+    });
+
+    document.getElementById("lockBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      document.getElementById("pinInput").value = "";
+      setAuthState(false);
+    });
+
+    setAuthState(sessionStorage.getItem(AUTH_KEY) === "1");
+  </script>
+</body>
+</html>

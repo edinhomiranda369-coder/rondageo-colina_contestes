@@ -15,8 +15,6 @@
       --primary-hover: #1d4ed8;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
-      --ok-bg: #ecfdf5;
-      --ok-text: #047857;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
@@ -41,6 +39,7 @@
       color: #cbd5e1;
       margin-top: 4px;
     }
+    .company-meta a { color: #93c5fd; text-decoration: underline; white-space: nowrap; }
     .pill {
       background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
@@ -135,6 +134,7 @@
     }
     td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
     .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 18px; line-height: 1.5; }
+    .footer-note a { color: var(--primary); text-decoration: underline; }
     .lock-box { max-width: 420px; margin: 60px auto; }
     .hide { display: none !important; }
     .admin-only { display: none !important; }
@@ -152,9 +152,9 @@
   <div id="lockScreen" class="container">
     <div class="card lock-box">
       <h2 style="margin:0 0 6px;">RondaGeo — Rondas Inteligentes</h2>
-      <p class="section-sub" id="lockClientLabel">Sucesso Serviços de Tecnologia</p>
+      <p class="section-sub" id="lockClientLabel"></p>
       <p class="company-meta" style="color:#475569;">
-        <span>CNPJ: <strong>A PREENCHER</strong></span>
+        <span>CNPJ: <strong>70.594.133/0001-19</strong></span>
         <span>(11) 98126-2401</span>
         <span>rondageoqr@gmail.com</span>
       </p>
@@ -175,15 +175,15 @@
         <div class="brand-title" id="headerTitle">RondaGeo — Teste de Rádio HT</div>
         <div class="brand-sub">Rondas Inteligentes • Controle Digital de Chamadas</div>
         <div class="company-meta">
-          <span><strong>Sucesso Serviços de Tecnologia</strong></span>
-          <span>CNPJ: <strong>A PREENCHER</strong></span>
+          <span>CNPJ: <strong>70.594.133/0001-19</strong></span>
           <span>Tel: (11) 98126-2401</span>
           <span>rondageoqr@gmail.com</span>
+          <a href="https://edinhomiranda369-coder.github.io/rondageo-colina_contestes/" target="_blank" rel="noopener">App de Teste</a>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="pill">● Salvamento automático local</span>
-        <span id="adminBadge" class="pill-admin admin-only">Modo Admin</span>
+        <span class="pill">● Salvamento local</span>
+        <span class="pill-admin admin-only">Modo Admin</span>
         <button id="adminBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Admin</button>
         <button id="lockBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Bloquear</button>
       </div>
@@ -196,10 +196,10 @@
           <p class="tagline" id="printTitle">Teste de Rádio HT • Relatório Mensal</p>
         </div>
         <div class="meta">
-          <div><strong>Sucesso Serviços de Tecnologia</strong></div>
-          <div>CNPJ: <strong>A PREENCHER</strong></div>
+          <div>CNPJ: <strong>70.594.133/0001-19</strong></div>
           <div>Tel/WhatsApp: (11) 98126-2401</div>
           <div>E-mail: rondageoqr@gmail.com</div>
+          <div>edinhomiranda369-coder.github.io/rondageo-colina_contestes/</div>
         </div>
       </div>
 
@@ -271,7 +271,7 @@
           <div style="display:flex;flex-wrap:wrap;gap:8px;" class="no-print">
             <button type="button" class="btn btn-soft" id="csvBtn">Exportar CSV (Excel)</button>
             <button type="button" class="btn btn-soft" id="pdfBtn">Imprimir / Salvar PDF</button>
-            <button type="button" class="btn btn-danger-soft admin-only" id="resetBtn">Limpar exemplos / Apagar tudo</button>
+            <button type="button" class="btn btn-danger-soft admin-only" id="resetBtn">Apagar tudo</button>
           </div>
         </div>
 
@@ -284,8 +284,8 @@
       </section>
 
       <footer class="footer-note">
-        RondaGeo — Rondas Inteligentes • Sucesso Serviços de Tecnologia • CNPJ: <strong>A PREENCHER</strong><br />
-        (11) 98126-2401 • rondageoqr@gmail.com
+        RondaGeo — Rondas Inteligentes • CNPJ: <strong>70.594.133/0001-19</strong><br />
+        (11) 98126-2401 • rondageoqr@gmail.com • <a href="https://edinhomiranda369-coder.github.io/rondageo-colina_contestes/" target="_blank" rel="noopener">App de Teste</a>
       </footer>
     </main>
   </div>
@@ -297,13 +297,8 @@
       "Paradiso", "Piazza Del Sole", "Primula", "Santorino", "Verti Vita", "Vila Flores"
     ];
 
-    const CLIENT_PINS = {
-      colina: "colina123"
-    };
-
-    // SHA-256 de "colina-admin" (troque se quiser outra senha de admin)
-    const ADMIN_PIN_HASH = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
-    const ADMIN_PIN_PLAIN_FALLBACK = "colina-admin";
+    const CLIENT_PINS = { colina: "colina123" };
+    const ADMIN_PIN = "colina-admin";
 
     const params = new URLSearchParams(location.search);
     const clienteSlug = (params.get("cliente") || "colina").toLowerCase().replace(/[^a-z0-9_-]/g, "") || "colina";
@@ -312,15 +307,6 @@
     const AUTH_KEY = `rondageo_ht_auth_${clienteSlug}`;
     const ADMIN_KEY = `rondageo_ht_admin_${clienteSlug}`;
 
-    const seedData = [
-      { id: 1, data: "2026-12-24", hora: "19:49", obs: "", falhas: ["Liberty", "Saint Etienne", "San Marco", "San Paolo", "Primula", "Santorino"] },
-      { id: 2, data: "2026-12-24", hora: "19:49", obs: "", falhas: ["Acácia"] },
-      { id: 3, data: "2026-12-18", hora: "14:00", obs: "", falhas: ["Acácia", "Dalia", "Liberty", "San Antonio", "Santa Marcel", "Santorino"] },
-      { id: 4, data: "2026-12-17", hora: "04:00", obs: "", falhas: ["San Marco", "San Paolo", "Santorino"] },
-      { id: 5, data: "2026-12-16", hora: "14:00", obs: "", falhas: ["Acácia", "San Paolo", "Santa Marcel", "Paradiso", "Primula", "Santorino"] },
-      { id: 6, data: "2026-12-16", hora: "04:00", obs: "", falhas: ["Benne Sonanz", "San Marco", "San Paolo"] }
-    ];
-
     let registros = [];
     let selecionados = new Set();
     let modoAdmin = false;
@@ -328,47 +314,17 @@
     function setAdminMode(ativo) {
       modoAdmin = Boolean(ativo);
       document.body.classList.toggle("modo-admin", modoAdmin);
-      const btn = document.getElementById("adminBtn");
-      if (btn) btn.textContent = modoAdmin ? "Sair Admin" : "Admin";
+      document.getElementById("adminBtn").textContent = modoAdmin ? "Sair Admin" : "Admin";
       if (modoAdmin) sessionStorage.setItem(ADMIN_KEY, "1");
       else sessionStorage.removeItem(ADMIN_KEY);
     }
 
-    async function sha256Hex(texto) {
-      if (!window.crypto || !crypto.subtle) return "";
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    async function alternarAdmin() {
-      if (modoAdmin) {
-        setAdminMode(false);
-        return;
-      }
-      const senha = prompt("Digite a senha do administrador:");
-      if (!senha) return;
-      const limpo = senha.trim();
-      const hash = await sha256Hex(limpo);
-      const valido = (hash && hash === ADMIN_PIN_HASH) || limpo === ADMIN_PIN_PLAIN_FALLBACK;
-      if (!valido) {
-        alert("Senha de administrador inválida.");
-        return;
-      }
-      setAdminMode(true);
-    }
-
     function carregarRegistros() {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw === null) {
-        registros = structuredClone(seedData);
-        guardarRegistros();
-      } else {
-        try {
-          const parsed = JSON.parse(raw);
-          registros = Array.isArray(parsed) ? parsed : [];
-        } catch {
-          registros = [];
-        }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        registros = Array.isArray(parsed) ? parsed : [];
+      } catch {
+        registros = [];
       }
     }
 
@@ -395,19 +351,13 @@
           if (selecionados.has(nome)) selecionados.delete(nome);
           else selecionados.add(nome);
           renderCondos();
-          atualizarContador();
         });
         grid.appendChild(btn);
       });
-      atualizarContador();
-    }
-
-    function atualizarContador() {
       document.getElementById("selectedCount").textContent = `${selecionados.size} selecionado${selecionados.size === 1 ? "" : "s"}`;
     }
 
     function renderKPIs() {
-      const total = registros.length;
       const contagem = Object.fromEntries(CONDOMINIOS.map((c) => [c, 0]));
       let totalFalhas = 0;
 
@@ -423,23 +373,17 @@
       let topNome = "—";
       let topQtd = 0;
       for (const [nome, qtd] of Object.entries(contagem)) {
-        if (qtd > topQtd) {
-          topQtd = qtd;
-          topNome = nome;
-        }
+        if (qtd > topQtd) { topQtd = qtd; topNome = nome; }
       }
 
-      document.getElementById("kpiTotal").textContent = String(total);
+      document.getElementById("kpiTotal").textContent = String(registros.length);
       document.getElementById("kpiFalhas").textContent = String(totalFalhas);
       document.getElementById("kpiTopCondo").textContent = topQtd > 0 ? topNome : "—";
       document.getElementById("kpiTopCount").textContent = `${topQtd} falha(s) no período`;
     }
 
     function renderMatriz() {
-      const thead = document.getElementById("matrixHead");
-      const tbody = document.getElementById("matrixBody");
-
-      thead.innerHTML = `
+      document.getElementById("matrixHead").innerHTML = `
         <tr>
           <th style="min-width:74px;">DATA</th>
           <th style="min-width:66px;">HORA</th>
@@ -447,6 +391,7 @@
         </tr>
       `;
 
+      const tbody = document.getElementById("matrixBody");
       if (registros.length === 0) {
         tbody.innerHTML = `<tr><td colspan="${CONDOMINIOS.length + 2}" style="padding:18px;color:#64748b;">Sem registros guardados.</td></tr>`;
         return;
@@ -454,16 +399,8 @@
 
       tbody.innerHTML = registros.map((r) => {
         const setFalhas = new Set(r.falhas || []);
-        const cells = CONDOMINIOS.map((c) =>
-          setFalhas.has(c) ? `<td class="fail-cell">X</td>` : `<td></td>`
-        ).join("");
-        return `
-          <tr>
-            <td>${formatDataCurta(r.data)}</td>
-            <td>${r.hora || ""}</td>
-            ${cells}
-          </tr>
-        `;
+        const cells = CONDOMINIOS.map((c) => setFalhas.has(c) ? `<td class="fail-cell">X</td>` : `<td></td>`).join("");
+        return `<tr><td>${formatDataCurta(r.data)}</td><td>${r.hora || ""}</td>${cells}</tr>`;
       }).join("");
     }
 
@@ -471,24 +408,14 @@
       const header = ["Data", "Hora", "Observacao", ...CONDOMINIOS, "Total_Falhas"];
       const rows = registros.map((r) => {
         const setFalhas = new Set(r.falhas || []);
-        return [
-          r.data || "",
-          r.hora || "",
-          r.obs || "",
-          ...CONDOMINIOS.map((c) => (setFalhas.has(c) ? "X" : "")),
-          setFalhas.size
-        ];
+        return [r.data || "", r.hora || "", r.obs || "", ...CONDOMINIOS.map((c) => (setFalhas.has(c) ? "X" : "")), setFalhas.size];
       });
-      const csv = [header, ...rows]
-        .map((line) => line.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";"))
-        .join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+      const csv = [header, ...rows].map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
       const a = document.createElement("a");
-      a.href = url;
+      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
       a.download = `rondageo_${clienteSlug}_radio_ht.csv`;
       a.click();
-      URL.revokeObjectURL(url);
+      URL.revokeObjectURL(a.href);
     }
 
     function initApp() {
@@ -499,56 +426,41 @@
       setAdminMode(sessionStorage.getItem(ADMIN_KEY) === "1");
 
       document.querySelectorAll(".shift-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.getElementById("horaInput").value = btn.dataset.hora;
-        });
+        btn.addEventListener("click", () => { document.getElementById("horaInput").value = btn.dataset.hora; });
       });
 
       document.getElementById("toggleAllBtn").addEventListener("click", () => {
-        if (selecionados.size === CONDOMINIOS.length) selecionados.clear();
-        else selecionados = new Set(CONDOMINIOS);
+        selecionados = selecionados.size === CONDOMINIOS.length ? new Set() : new Set(CONDOMINIOS);
         renderCondos();
       });
 
       document.getElementById("saveBtn").addEventListener("click", () => {
-        const data = document.getElementById("dataInput").value || new Date().toISOString().slice(0, 10);
-        const hora = document.getElementById("horaInput").value.trim() || "20:00";
-        const obs = document.getElementById("obsInput").value.trim();
         registros.unshift({
           id: Date.now(),
-          data,
-          hora,
-          obs,
+          data: document.getElementById("dataInput").value || new Date().toISOString().slice(0, 10),
+          hora: document.getElementById("horaInput").value.trim() || "20:00",
+          obs: document.getElementById("obsInput").value.trim(),
           falhas: Array.from(selecionados)
         });
         guardarRegistros();
         selecionados.clear();
         document.getElementById("obsInput").value = "";
-        renderCondos();
-        renderKPIs();
-        renderMatriz();
+        renderCondos(); renderKPIs(); renderMatriz();
       });
 
       document.getElementById("csvBtn").addEventListener("click", exportarCSV);
       document.getElementById("pdfBtn").addEventListener("click", () => window.print());
       document.getElementById("resetBtn").addEventListener("click", () => {
-        if (!modoAdmin) {
-          alert("Apenas o administrador pode apagar os dados locais.");
-          return;
-        }
+        if (!modoAdmin) return;
         if (!confirm("ATENÇÃO: Apagar todos os registros locais deste cliente?")) return;
-        const confirmacao = prompt("Digite APAGAR para confirmar a exclusão definitiva:");
-        if (confirmacao !== "APAGAR") return;
+        if (prompt("Digite APAGAR para confirmar:") !== "APAGAR") return;
         registros = [];
         guardarRegistros();
-        renderKPIs();
-        renderMatriz();
+        renderKPIs(); renderMatriz();
       });
 
       carregarRegistros();
-      renderCondos();
-      renderKPIs();
-      renderMatriz();
+      renderCondos(); renderKPIs(); renderMatriz();
     }
 
     function setAuthState(isAuth) {
@@ -557,11 +469,17 @@
       if (isAuth) initApp();
     }
 
-    document.getElementById("adminBtn").addEventListener("click", alternarAdmin);
-    document.getElementById("lockClientLabel").textContent = `Cliente: ${clienteSlug.toUpperCase()} • Sucesso Serviços de Tecnologia`;
+    document.getElementById("adminBtn").addEventListener("click", () => {
+      if (modoAdmin) return setAdminMode(false);
+      const senha = prompt("Digite a senha do administrador:");
+      if (!senha) return;
+      if (senha.trim() !== ADMIN_PIN) return alert("Senha de administrador inválida.");
+      setAdminMode(true);
+    });
+
+    document.getElementById("lockClientLabel").textContent = `Cliente: ${clienteSlug.toUpperCase()}`;
     document.getElementById("unlockBtn").addEventListener("click", () => {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val === expectedPin) {
+      if (document.getElementById("pinInput").value.trim() === expectedPin) {
         sessionStorage.setItem(AUTH_KEY, "1");
         document.getElementById("lockError").textContent = "";
         setAuthState(true);

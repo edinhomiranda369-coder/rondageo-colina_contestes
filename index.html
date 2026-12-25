@@ -127,10 +127,24 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th, td { border: 1px solid var(--border); padding: 6px; text-align: center; }
     thead th { background: #0f172a; color: #fff; vertical-align: bottom; }
-    th.vert { height: 118px; padding: 8px 4px; width: 38px; min-width: 38px; }
+    th.sticky-col, td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #fff;
+    }
+    thead th.sticky-col { background: #0f172a; z-index: 3; }
+    th.sticky-hora, td.sticky-hora {
+      position: sticky;
+      left: 68px;
+      z-index: 2;
+      background: #fff;
+    }
+    thead th.sticky-hora { background: #0f172a; z-index: 3; }
+    th.vert { height: 78px; padding: 6px 4px; width: 34px; min-width: 34px; }
     th.vert span {
       writing-mode: vertical-rl; transform: rotate(180deg);
-      white-space: nowrap; font-size: 0.74rem; font-weight: 600;
+      white-space: nowrap; font-size: 0.72rem; font-weight: 600;
     }
     td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
     .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 18px; line-height: 1.5; }
@@ -143,6 +157,7 @@
     @media print {
       .topbar, .no-print, .admin-only { display: none !important; }
       .print-header { display: flex !important; }
+      th.sticky-col, td.sticky-col, th.sticky-hora, td.sticky-hora { position: static; }
       body { background: #fff; }
       .card { box-shadow: none; border: 1px solid #cbd5e1; }
     }
@@ -221,6 +236,27 @@
         </div>
       </section>
 
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Histórico Mensal (Modelo Planilha)</h2>
+            <p class="section-sub">Condomínios que não atenderam as chamadas teste de rádio HT.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" class="no-print">
+            <button type="button" class="btn btn-soft" id="csvBtn">Exportar CSV (Excel)</button>
+            <button type="button" class="btn btn-soft" id="pdfBtn">Imprimir / Salvar PDF</button>
+            <button type="button" class="btn btn-danger-soft admin-only" id="resetBtn">Apagar tudo</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="card no-print">
         <div class="section-head">
           <div>
@@ -259,27 +295,6 @@
 
         <div class="actions-bar">
           <button type="button" class="btn btn-primary" id="saveBtn">✓ Salvar Registro do Teste</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Histórico Mensal (Modelo Planilha)</h2>
-            <p class="section-sub">Condomínios que não atenderam as chamadas teste de rádio HT.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;" class="no-print">
-            <button type="button" class="btn btn-soft" id="csvBtn">Exportar CSV (Excel)</button>
-            <button type="button" class="btn btn-soft" id="pdfBtn">Imprimir / Salvar PDF</button>
-            <button type="button" class="btn btn-danger-soft admin-only" id="resetBtn">Apagar tudo</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead id="matrixHead"></thead>
-            <tbody id="matrixBody"></tbody>
-          </table>
         </div>
       </section>
 
@@ -385,8 +400,8 @@
     function renderMatriz() {
       document.getElementById("matrixHead").innerHTML = `
         <tr>
-          <th style="min-width:74px;">DATA</th>
-          <th style="min-width:66px;">HORA</th>
+          <th class="sticky-col" style="min-width:68px;">DATA</th>
+          <th class="sticky-hora" style="min-width:60px;">HORA</th>
           ${CONDOMINIOS.map((c) => `<th class="vert"><span>${c}</span></th>`).join("")}
         </tr>
       `;
@@ -400,7 +415,7 @@
       tbody.innerHTML = registros.map((r) => {
         const setFalhas = new Set(r.falhas || []);
         const cells = CONDOMINIOS.map((c) => setFalhas.has(c) ? `<td class="fail-cell">X</td>` : `<td></td>`).join("");
-        return `<tr><td>${formatDataCurta(r.data)}</td><td>${r.hora || ""}</td>${cells}</tr>`;
+        return `<tr><td class="sticky-col">${formatDataCurta(r.data)}</td><td class="sticky-hora">${r.hora || ""}</td>${cells}</tr>`;
       }).join("");
     }
 

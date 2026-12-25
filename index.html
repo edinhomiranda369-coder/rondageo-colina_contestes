@@ -509,8 +509,37 @@
       document.getElementById("pinInput").value = "";
       setAuthState(false);
     });
+const SUPABASE_URL = "https://kvncyptuadnuubtsprec.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_COLE_AQUI_SUA_CHAVE_COMPLETA";
+const CLIENTE_SLUG = "colina";
+const LOCAL_KEY = `rondageo_ht_registros_${CLIENTE_SLUG}`;
 
-    setAuthState(sessionStorage.getItem(AUTH_KEY) === "1");
-  </script>
+async function salvarRegistroHT(payload) {
+  const registro = { ...payload, cliente_slug: CLIENTE_SLUG };
+  const locais = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+  locais.unshift(registro);
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(locais));
+
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/checklist_ht_registros`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      Prefer: "return=representation",
+    },
+    body: JSON.stringify(registro),
+  });
+
+  if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
+  return res.json();
+}
+
+setAuthState(sessionStorage.getItem(AUTH_KEY) === "1");
+</script>
 </body>
 </html>
+
+  
+
+  

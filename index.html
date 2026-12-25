@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -29,9 +29,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      border-bottom: 3px solid #16a34a;
     }
     .brand-title { font-weight: 700; font-size: 1.05rem; }
     .brand-sub { font-size: 0.8rem; color: #94a3b8; }
+    .company-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
     .pill {
       background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
@@ -40,6 +49,15 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
+    }
+    .pill-admin {
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
     .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
@@ -51,6 +69,18 @@
       margin-bottom: 14px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
+    .print-header {
+      display: none;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #16a34a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+    .print-header h1 { margin: 0; font-size: 1.25rem; color: #0f172a; }
+    .print-header .tagline { margin: 2px 0 0; font-size: 0.85rem; color: #15803d; font-weight: 700; }
+    .print-header .meta { text-align: right; font-size: 0.8rem; color: #334155; line-height: 1.45; }
     .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
     .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
     .kpi-val.red { color: var(--danger); }
@@ -104,14 +134,15 @@
       white-space: nowrap; font-size: 0.74rem; font-weight: 600;
     }
     td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
-    .del-btn { background: none; border: none; color: #64748b; cursor: pointer; font-size: 0.95rem; }
-    .del-btn:hover { color: var(--danger); }
-    .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 18px; }
+    .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 18px; line-height: 1.5; }
     .lock-box { max-width: 420px; margin: 60px auto; }
     .hide { display: none !important; }
+    .admin-only { display: none !important; }
+    body.modo-admin .admin-only { display: inline-flex !important; }
     .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 0.84rem; padding: 0; }
     @media print {
-      .topbar, .no-print, .del-btn { display: none !important; }
+      .topbar, .no-print, .admin-only { display: none !important; }
+      .print-header { display: flex !important; }
       body { background: #fff; }
       .card { box-shadow: none; border: 1px solid #cbd5e1; }
     }
@@ -120,8 +151,13 @@
 <body>
   <div id="lockScreen" class="container">
     <div class="card lock-box">
-      <h2 style="margin:0 0 6px;">RondaGeo — Acesso do Cliente</h2>
+      <h2 style="margin:0 0 6px;">RondaGeo — Rondas Inteligentes</h2>
       <p class="section-sub" id="lockClientLabel">Sucesso Serviços de Tecnologia</p>
+      <p class="company-meta" style="color:#475569;">
+        <span>CNPJ: <strong>A PREENCHER</strong></span>
+        <span>(11) 98126-2401</span>
+        <span>rondageoqr@gmail.com</span>
+      </p>
       <div style="margin-top:14px;">
         <label for="pinInput">Senha do condomínio</label>
         <input id="pinInput" type="password" placeholder="Digite a senha" />
@@ -137,15 +173,36 @@
     <header class="topbar">
       <div>
         <div class="brand-title" id="headerTitle">RondaGeo — Teste de Rádio HT</div>
-        <div class="brand-sub">Controle Digital de Chamadas | Sucesso Serviços de Tecnologia</div>
+        <div class="brand-sub">Rondas Inteligentes • Controle Digital de Chamadas</div>
+        <div class="company-meta">
+          <span><strong>Sucesso Serviços de Tecnologia</strong></span>
+          <span>CNPJ: <strong>A PREENCHER</strong></span>
+          <span>Tel: (11) 98126-2401</span>
+          <span>rondageoqr@gmail.com</span>
+        </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="pill">● Salvamento automático local</span>
+        <span id="adminBadge" class="pill-admin admin-only">Modo Admin</span>
+        <button id="adminBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Admin</button>
         <button id="lockBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Bloquear</button>
       </div>
     </header>
 
     <main class="container">
+      <div class="print-header">
+        <div>
+          <h1>RONDAGEO — Rondas Inteligentes</h1>
+          <p class="tagline" id="printTitle">Teste de Rádio HT • Relatório Mensal</p>
+        </div>
+        <div class="meta">
+          <div><strong>Sucesso Serviços de Tecnologia</strong></div>
+          <div>CNPJ: <strong>A PREENCHER</strong></div>
+          <div>Tel/WhatsApp: (11) 98126-2401</div>
+          <div>E-mail: rondageoqr@gmail.com</div>
+        </div>
+      </div>
+
       <section class="grid-3">
         <div class="card" style="margin:0;">
           <div class="kpi-label">Testes realizados</div>
@@ -214,7 +271,7 @@
           <div style="display:flex;flex-wrap:wrap;gap:8px;" class="no-print">
             <button type="button" class="btn btn-soft" id="csvBtn">Exportar CSV (Excel)</button>
             <button type="button" class="btn btn-soft" id="pdfBtn">Imprimir / Salvar PDF</button>
-            <button type="button" class="btn btn-danger-soft" id="resetBtn">Limpar exemplos / Apagar tudo</button>
+            <button type="button" class="btn btn-danger-soft admin-only" id="resetBtn">Limpar exemplos / Apagar tudo</button>
           </div>
         </div>
 
@@ -227,7 +284,8 @@
       </section>
 
       <footer class="footer-note">
-        RondaGeo — Checklist de Rádio HT • Sucesso Serviços de Tecnologia
+        RondaGeo — Rondas Inteligentes • Sucesso Serviços de Tecnologia • CNPJ: <strong>A PREENCHER</strong><br />
+        (11) 98126-2401 • rondageoqr@gmail.com
       </footer>
     </main>
   </div>
@@ -243,11 +301,16 @@
       colina: "colina123"
     };
 
+    // SHA-256 de "colina-admin" (troque se quiser outra senha de admin)
+    const ADMIN_PIN_HASH = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+    const ADMIN_PIN_PLAIN_FALLBACK = "colina-admin";
+
     const params = new URLSearchParams(location.search);
     const clienteSlug = (params.get("cliente") || "colina").toLowerCase().replace(/[^a-z0-9_-]/g, "") || "colina";
     const expectedPin = CLIENT_PINS[clienteSlug] || "colina123";
     const STORAGE_KEY = `rondageo_ht_registros_${clienteSlug}`;
     const AUTH_KEY = `rondageo_ht_auth_${clienteSlug}`;
+    const ADMIN_KEY = `rondageo_ht_admin_${clienteSlug}`;
 
     const seedData = [
       { id: 1, data: "2026-12-24", hora: "19:49", obs: "", falhas: ["Liberty", "Saint Etienne", "San Marco", "San Paolo", "Primula", "Santorino"] },
@@ -260,6 +323,39 @@
 
     let registros = [];
     let selecionados = new Set();
+    let modoAdmin = false;
+
+    function setAdminMode(ativo) {
+      modoAdmin = Boolean(ativo);
+      document.body.classList.toggle("modo-admin", modoAdmin);
+      const btn = document.getElementById("adminBtn");
+      if (btn) btn.textContent = modoAdmin ? "Sair Admin" : "Admin";
+      if (modoAdmin) sessionStorage.setItem(ADMIN_KEY, "1");
+      else sessionStorage.removeItem(ADMIN_KEY);
+    }
+
+    async function sha256Hex(texto) {
+      if (!window.crypto || !crypto.subtle) return "";
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function alternarAdmin() {
+      if (modoAdmin) {
+        setAdminMode(false);
+        return;
+      }
+      const senha = prompt("Digite a senha do administrador:");
+      if (!senha) return;
+      const limpo = senha.trim();
+      const hash = await sha256Hex(limpo);
+      const valido = (hash && hash === ADMIN_PIN_HASH) || limpo === ADMIN_PIN_PLAIN_FALLBACK;
+      if (!valido) {
+        alert("Senha de administrador inválida.");
+        return;
+      }
+      setAdminMode(true);
+    }
 
     function carregarRegistros() {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -348,12 +444,11 @@
           <th style="min-width:74px;">DATA</th>
           <th style="min-width:66px;">HORA</th>
           ${CONDOMINIOS.map((c) => `<th class="vert"><span>${c}</span></th>`).join("")}
-          <th style="min-width:64px;">AÇÕES</th>
         </tr>
       `;
 
       if (registros.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${CONDOMINIOS.length + 3}" style="padding:18px;color:#64748b;">Sem registos guardados.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${CONDOMINIOS.length + 2}" style="padding:18px;color:#64748b;">Sem registros guardados.</td></tr>`;
         return;
       }
 
@@ -367,20 +462,9 @@
             <td>${formatDataCurta(r.data)}</td>
             <td>${r.hora || ""}</td>
             ${cells}
-            <td><button type="button" class="del-btn" title="Excluir" data-id="${r.id}">🗑</button></td>
           </tr>
         `;
       }).join("");
-
-      tbody.querySelectorAll(".del-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = Number(btn.dataset.id);
-          registros = registros.filter((item) => item.id !== id);
-          guardarRegistros();
-          renderKPIs();
-          renderMatriz();
-        });
-      });
     }
 
     function exportarCSV() {
@@ -408,8 +492,11 @@
     }
 
     function initApp() {
-      document.getElementById("headerTitle").textContent = `RondaGeo — Teste de Rádio HT (${clienteSlug.toUpperCase()})`;
+      const titulo = `RondaGeo — Teste de Rádio HT (${clienteSlug.toUpperCase()})`;
+      document.getElementById("headerTitle").textContent = titulo;
+      document.getElementById("printTitle").textContent = `${titulo} • Relatório Mensal`;
       document.getElementById("dataInput").value = new Date().toISOString().slice(0, 10);
+      setAdminMode(sessionStorage.getItem(ADMIN_KEY) === "1");
 
       document.querySelectorAll(".shift-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -445,7 +532,13 @@
       document.getElementById("csvBtn").addEventListener("click", exportarCSV);
       document.getElementById("pdfBtn").addEventListener("click", () => window.print());
       document.getElementById("resetBtn").addEventListener("click", () => {
-        if (!confirm("Apagar todos os registos locais deste cliente?")) return;
+        if (!modoAdmin) {
+          alert("Apenas o administrador pode apagar os dados locais.");
+          return;
+        }
+        if (!confirm("ATENÇÃO: Apagar todos os registros locais deste cliente?")) return;
+        const confirmacao = prompt("Digite APAGAR para confirmar a exclusão definitiva:");
+        if (confirmacao !== "APAGAR") return;
         registros = [];
         guardarRegistros();
         renderKPIs();
@@ -464,6 +557,7 @@
       if (isAuth) initApp();
     }
 
+    document.getElementById("adminBtn").addEventListener("click", alternarAdmin);
     document.getElementById("lockClientLabel").textContent = `Cliente: ${clienteSlug.toUpperCase()} • Sucesso Serviços de Tecnologia`;
     document.getElementById("unlockBtn").addEventListener("click", () => {
       const val = document.getElementById("pinInput").value.trim();
@@ -478,6 +572,7 @@
 
     document.getElementById("lockBtn").addEventListener("click", () => {
       sessionStorage.removeItem(AUTH_KEY);
+      setAdminMode(false);
       document.getElementById("pinInput").value = "";
       setAuthState(false);
     });

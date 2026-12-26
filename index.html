@@ -16,7 +16,7 @@
     body.modo-admin .admin-only { display: inline-flex !important; }
     .topbar { background: #0f172a; color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 3px solid var(--ok); }
     .brand-title { font-weight: 700; font-size: 1.05rem; }
-    .brand-sub, .company-meta { font-size: .78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+    .company-meta { font-size: .78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
     .pill { background: rgba(16,185,129,.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
     .pill-warn { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(251,191,36,.4); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
     .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
@@ -58,7 +58,6 @@
     td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
     .status-msg { font-size: .84rem; margin-top: 8px; color: #334155; }
     .status-msg.err { color: var(--danger); font-weight: 600; }
-    @media print { .topbar, .no-print, .admin-only { display: none !important; } body { background: #fff; } }
   </style>
 </head>
 <body>
@@ -81,9 +80,9 @@
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="pill" id="cloudPill">● Supabase</span>
-        <button id="refreshBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:.8rem;">Atualizar</button>
-        <button id="adminBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:.8rem;">Admin</button>
-        <button id="lockBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:.8rem;">Bloquear</button>
+        <button id="refreshBtn" class="btn btn-soft" type="button" style="padding:6px 10px;font-size:.8rem;">Atualizar</button>
+        <button id="adminBtn" class="btn btn-soft" type="button" style="padding:6px 10px;font-size:.8rem;">Admin</button>
+        <button id="lockBtn" class="btn btn-soft" type="button" style="padding:6px 10px;font-size:.8rem;">Bloquear</button>
       </div>
     </header>
 
@@ -94,7 +93,7 @@
         <div class="card"><div class="kpi-label">Mais Falhas</div><div class="kpi-val" id="kpiTop" style="font-size:1.15rem;margin-top:12px;">—</div><div class="kpi-sub" id="kpiTopSub">Nenhum registro</div></div>
       </div>
 
-      <section class="card no-print">
+      <section class="card">
         <div class="section-head">
           <div><h3 class="section-title">Novo Registro de Teste de Rádio HT</h3><p class="section-sub">Toque na bolinha dos condomínios que não atenderam.</p></div>
           <span class="badge-count" id="selectedCount">0 selecionados</span>
@@ -115,8 +114,7 @@
       <section class="card">
         <div class="section-head">
           <div><h3 class="section-title">Histórico de Chamadas</h3><p class="section-sub">X vermelho indica que o condomínio não atendeu.</p></div>
-          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="printBtn" class="btn btn-soft" type="button">Imprimir</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="clearAllBtn" class="btn btn-danger-soft admin-only" type="button">Apagar Tudo</button>
           </div>
         </div>
@@ -279,7 +277,6 @@
         catch (err) { setMsg(`Erro ao apagar: ${err.message}`, true); }
         finally { $("clearAllBtn").disabled = false; }
       });
-      $("printBtn").addEventListener("click", () => window.print());
 
       const now = new Date();
       $("dateInput").value = now.toISOString().slice(0, 10);

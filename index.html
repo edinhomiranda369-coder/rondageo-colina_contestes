@@ -62,6 +62,11 @@
     td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
     .status-msg { font-size: .84rem; margin-top: 8px; color: #334155; }
     .status-msg.err { color: var(--danger); font-weight: 600; }
+    @media print {
+      .topbar, #lockScreen, .actions-bar, .shift-row, #refreshBtn, #adminBtn, #lockBtn, #clearAllBtn, #exportExcelBtn, #exportPdfBtn, .admin-only { display: none !important; }
+      body { background: #fff; }
+      .card { border: 1px solid #cbd5e1; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
@@ -69,8 +74,6 @@
     <form id="lockForm" class="card lock-box" novalidate>
       <div class="lock-brand">
         <img class="brand-logo js-logo" src="./logo.png" alt="Logo RondaGeo" />
-                <div class="rg-logo" data-rg-logo></div>
-
         <div class="brand-fallback js-logo-fallback hide" aria-hidden="true">RG</div>
         <div>
           <h2 style="margin:0 0 2px;">RondaGeo — Teste de Rádio HT</h2>
@@ -87,11 +90,13 @@
   <div id="appScreen" class="hide">
     <header class="topbar">
       <div class="brand-wrap">
-                <div class="rg-logo" data-rg-logo></div>
+        <img class="brand-logo js-logo" src="./logo.png" alt="Logo RondaGeo" />
+        <div class="brand-fallback js-logo-fallback hide" aria-hidden="true">RG</div>
         <div>
           <div class="brand-title">RondaGeo — Teste de Rádio HT (COLINA)</div>
           <div class="company-meta"><span>CNPJ: <strong>70.594.133/0001-19</strong></span><span>Tel: (11) 98126-2401</span><span>rondageoqr@gmail.com</span></div>
         </div>
+      </div>
 
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="pill" id="cloudPill">● Supabase</span>
@@ -130,6 +135,8 @@
         <div class="section-head">
           <div><h3 class="section-title">Histórico de Chamadas</h3><p class="section-sub">X vermelho indica que o condomínio não atendeu.</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="exportExcelBtn" class="btn btn-soft admin-only" type="button">Exportar Excel</button>
+            <button id="exportPdfBtn" class="btn btn-soft admin-only" type="button">Exportar PDF</button>
             <button id="clearAllBtn" class="btn btn-danger-soft admin-only" type="button">Apagar Tudo</button>
           </div>
         </div>
@@ -153,6 +160,7 @@
       const $ = (id) => document.getElementById(id);
       const selected = new Set();
       let logs = [];
+      let isAdmin = false;
 
       document.querySelectorAll(".js-logo").forEach((img) => {
         const fallback = img.parentElement?.querySelector(".js-logo-fallback");
@@ -170,6 +178,26 @@
       const headers = () => ({ apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" });
       const setCloud = (ok, txt) => { $("cloudPill").textContent = txt; $("cloudPill").className = ok ? "pill" : "pill-warn"; };
       const setMsg = (t, isErr = false) => { $("statusMsg").textContent = t; $("statusMsg").className = isErr ? "status-msg err" : "status-msg"; };
+
+      function setAdminMode(active) {
+        isAdmin = !!active;
+        document.body.classList.toggle("modo-admin", isAdmin);
+        if (isAdmin) safeSet(AUTH_KEY, "admin");
+        else if (!safeGet(AUTH_KEY)) safeSet(AUTH_KEY, "user");
+      }
+
+      function requireAdmin(acao) {
+        if (isAdmin || document.body.classList.contains("modo-admin")) return true;
+        const digitada = (prompt(`Acesso restrito ao Administrador para ${acao}. Digite a senha ADM:`) || "").trim();
+        if (!digitada) return false;
+        if (digitada === SENHA_ADMIN) {
+          setAdminMode(true);
+          setMsg("Modo Admin ativado.");
+          return true;
+        }
+        setMsg("Senha de administrador incorreta.", true);
+        return false;
+      }
 
       async function parseSbError(res) {
         let detail = "";
@@ -210,8 +238,8 @@
         }
       }
 
-      function showApp(isAdmin) {
-        document.body.classList.toggle("modo-admin", !!isAdmin);
+      function showApp(admin) {
+        setAdminMode(admin);
         $("lockScreen").classList.add("hide");
         $("appScreen").classList.remove("hide");
         $("lockError").textContent = "";
@@ -219,12 +247,45 @@
       }
 
       function showLock(msg = "") {
+        isAdmin = false;
         document.body.classList.remove("modo-admin");
         $("appScreen").classList.add("hide");
         $("lockScreen").classList.remove("hide");
         safeRemove(AUTH_KEY);
         $("pinInput").value = "";
         $("lockError").textContent = msg;
+      }
+
+      function csvEscape(val) {
+        const s = String(val ?? "").replace(/"/g, '""');
+        return `"${s}"`;
+      }
+
+      function exportarExcel() {
+        if (!requireAdmin("exportar Excel")) return;
+        const header = ["Data", "Hora", "Operador", ...CONDOMINIOS];
+        const lines = [header.map(csvEscape).join(";")];
+        logs.forEach((item) => {
+          const fs = new Set(item.fails || []);
+          const row = [item.data, item.hora, item.operador || "", ...CONDOMINIOS.map((c) => (fs.has(c) ? "X" : ""))];
+          lines.push(row.map(csvEscape).join(";"));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `rondageo-colina-ht-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setMsg("Planilha Excel (.csv) exportada.");
+      }
+
+      function exportarPDF() {
+        if (!requireAdmin("exportar PDF")) return;
+        setMsg("Abrindo visualização de impressão para salvar como PDF...");
+        window.print();
       }
 
       $("lockForm").addEventListener("submit", (e) => {
@@ -239,11 +300,22 @@
       $("lockBtn").addEventListener("click", () => showLock("Sessão bloqueada."));
       $("refreshBtn").addEventListener("click", () => syncLogs("Histórico atualizado."));
       $("adminBtn").addEventListener("click", () => {
-        if (document.body.classList.contains("modo-admin")) { document.body.classList.remove("modo-admin"); safeSet(AUTH_KEY, "user"); return setMsg("Modo Admin desativado."); }
+        if (isAdmin) {
+          setAdminMode(false);
+          safeSet(AUTH_KEY, "user");
+          return setMsg("Modo Admin desativado.");
+        }
         const d = (prompt("Senha de administrador:") || "").trim();
-        if (d === SENHA_ADMIN) { document.body.classList.add("modo-admin"); safeSet(AUTH_KEY, "admin"); setMsg("Modo Admin ativado."); }
-        else if (d) setMsg("Senha inválida.", true);
+        if (d === SENHA_ADMIN) {
+          setAdminMode(true);
+          setMsg("Modo Admin ativado. Excel e PDF liberados.");
+        } else if (d) {
+          setMsg("Senha inválida.", true);
+        }
       });
+
+      $("exportExcelBtn").addEventListener("click", exportarExcel);
+      $("exportPdfBtn").addEventListener("click", exportarPDF);
 
       function buildGrid() {
         $("condosGrid").innerHTML = "";
@@ -296,6 +368,7 @@
         finally { $("saveBtn").disabled = false; }
       });
       $("clearAllBtn").addEventListener("click", async () => {
+        if (!requireAdmin("apagar o histórico")) return;
         if (!confirm("Apagar todo o histórico?")) return;
         $("clearAllBtn").disabled = true;
         try { await sbClearLogs(); await syncLogs("Histórico apagado."); }

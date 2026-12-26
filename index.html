@@ -15,9 +15,14 @@
       --primary-hover: #1d4ed8;
       --danger: #dc2626;
       --danger-bg: #fef2f2;
+      --ok: #16a34a;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
+    .hide { display: none !important; }
+    .admin-only { display: none !important; }
+    body.modo-admin .admin-only { display: inline-flex !important; }
+
     .topbar {
       background: #0f172a;
       color: #fff;
@@ -27,7 +32,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-bottom: 3px solid #16a34a;
+      border-bottom: 3px solid var(--ok);
     }
     .brand-title { font-weight: 700; font-size: 1.05rem; }
     .brand-sub { font-size: 0.8rem; color: #94a3b8; }
@@ -58,8 +63,9 @@
       font-size: 0.78rem;
       font-weight: 700;
     }
+
     .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -68,11 +74,13 @@
       margin-bottom: 14px;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
+    .lock-box { max-width: 420px; margin: 44px auto; }
+
     .print-header {
       display: none;
       justify-content: space-between;
       align-items: flex-start;
-      border-bottom: 2px solid #16a34a;
+      border-bottom: 2px solid var(--ok);
       padding-bottom: 10px;
       margin-bottom: 14px;
       gap: 12px;
@@ -80,10 +88,12 @@
     .print-header h1 { margin: 0; font-size: 1.25rem; color: #0f172a; }
     .print-header .tagline { margin: 2px 0 0; font-size: 0.85rem; color: #15803d; font-weight: 700; }
     .print-header .meta { text-align: right; font-size: 0.8rem; color: #334155; line-height: 1.45; }
+
     .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
     .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
     .kpi-val.red { color: var(--danger); }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 6px; min-height: 1.1em; }
+
     .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .section-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
     .section-sub { font-size: 0.84rem; color: var(--muted); margin: 2px 0 0; }
@@ -91,20 +101,23 @@
       background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
       padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
     }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
     label { display: block; font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    input[type="date"], input[type="text"], input[type="password"] {
-      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text);
+    input[type="date"], input[type="time"], input[type="text"], input[type="password"] {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.95rem; background: #fff; color: var(--text);
     }
+
     .shift-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
     .shift-btn {
       padding: 5px 10px; font-size: 0.78rem; border-radius: 6px;
       border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer; font-weight: 600;
     }
-    .condos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 8px; }
+    .condos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
     .condo-btn {
       border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px 8px;
-      cursor: pointer; text-align: center; transition: 0.12s ease;
+      cursor: pointer; text-align: center;
     }
     .condo-btn .dot {
       width: 22px; height: 22px; border-radius: 999px; margin: 0 auto 6px;
@@ -114,99 +127,10 @@
     .condo-btn.selected { border-color: var(--danger); background: var(--danger-bg); }
     .condo-btn.selected .dot { background: var(--danger); border-color: var(--danger); color: #fff; }
     .condo-btn.selected .name { color: #991b1b; }
+
     .actions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: flex-end; }
     .btn {
       border: none; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { border: 1px solid var(--border); padding: 6px; text-align: center; }
-    thead th { background: #0f172a; color: #fff; vertical-align: bottom; }
-    th.sticky-col, td.sticky-col { position: sticky; left: 0; z-index: 2; background: #fff; }
-    thead th.sticky-col { background: #0f172a; z-index: 3; }
-    th.sticky-hora, td.sticky-hora { position: sticky; left: 68px; z-index: 2; background: #fff; }
-    thead th.sticky-hora { background: #0f172a; z-index: 3; }
-    th.vert { height: 78px; padding: 6px 4px; width: 34px; min-width: 34px; }
-    th.vert span {
-      writing-mode: vertical-rl; transform: rotate(180deg);
-      white-space: nowrap; font-size: 0.72rem; font-weight: 600;
-    }
-    td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
-    .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 18px; line-height: 1.5; }
-    .footer-note a { color: var(--primary); text-decoration: underline; }
-    .lock-box { max-width: 420px; margin: 60px auto; }
-    .hide { display: none !important; }
-    .admin-only { display: none !important; }
-    body.modo-admin .admin-only { display: inline-flex !important; }
-    .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 0.84rem; padding: 0; }
-    .status-msg { font-size: 0.84rem; margin-top: 8px; color: #334155; }
-    .status-msg.err { color: var(--danger); font-weight: 600; }
-    @page { size: A4 landscape; margin: 10mm; }
-    @media print {
-      .topbar, .no-print, .admin-only { display: none !important; }
-      .print-header { display: flex !important; }
-      th.sticky-col, td.sticky-col, th.sticky-hora, td.sticky-hora { position: static; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: 1px solid #cbd5e1; }
-      th.vert { height: 64px; width: 26px; min-width: 26px; }
-      th.vert span { font-size: 0.65rem; }
-    }
-  </style>
-</head>
-<body>
-  <div id="lockScreen" class="container">
-    <div class="card lock-box">
-      <img
-        src="https://kvncyptuadnuubtsprec.supabase.co/storage/v1/object/public/logos/file_00000000c47c920eb467a4678591750c.png"
-        alt="RondaGeo"
-        style="display:block;max-width:220px;width:100%;height:auto;margin:0 auto 12px;border-radius:8px;"
-      />
-      <h2 style="margin:0 0 6px;">RondaGeo — Rondas Inteligentes</h2>
-      <p class="section-sub" id="lockClientLabel"></p>
-      <p class="company-meta" style="color:#475569;">
-        <span>CNPJ: <strong>70.594.133/0001-19</strong></span>
-        <span>(11) 98126-2401</span>
-        <span>rondageoqr@gmail.com</span>
-      </p>
-      <div style="margin-top:14px;">
-        <label for="pinInput">Senha do condomínio</label>
-        <input id="pinInput" type="password" placeholder="Digite a senha" />
-      </div>
-      <div class="actions-bar" style="justify-content:flex-start;">
-        <button id="unlockBtn" class="btn btn-primary" type="button">Entrar</button>
-      </div>
-      <p id="lockError" class="kpi-sub" style="color:var(--danger);"></p>
-    </div>
-  </div>
-
-  <div id="appScreen" class="hide">
-    <header class="topbar">
-      <div>
-        <div class="brand-title" id="headerTitle">RondaGeo — Teste de Rádio HT</div>
-        <div class="brand-sub">Rondas Inteligentes • Controle Digital de Chamadas</div>
-        <div class="company-meta">
-          <span>CNPJ: <strong>70.594.133/0001-19</strong></span>
-          <span>Tel: (11) 98126-2401</span>
-          <span>rondageoqr@gmail.com</span>
-          <a href="https://edinhomiranda369-coder.github.io/rondageo-colina_contestes/" target="_blank" rel="noopener">App de Teste</a>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="pill" id="cloudPill">● Supabase</span>
-        <span class="pill-admin admin-only">Modo Admin</span>
-        <button id="adminBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Admin</button>
-        <button id="lockBtn" class="btn btn-soft no-print" type="button" style="padding:6px 10px;font-size:0.8rem;">Bloquear</button>
-      </div>
-    </header>
-
-    <main class="container">
-      <div class="print-header">
-        <div>
-          <h1>RONDAGEO — Rondas Inteligentes</h1>
-          <p class="tagline" id="printTitle">Teste de Rádio HT • Rel
+    .btn:disabled { opacity: 0.

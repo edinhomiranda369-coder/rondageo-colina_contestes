@@ -6,383 +6,370 @@
   <title>RondaGeo — Teste de Rádio HT (Colina)</title>
   <style>
     :root {
-      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b;
-      --border: #e2e8f0; --primary: #2563eb; --danger: #dc2626; --danger-bg: #fef2f2; --ok: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --ok: #16a34a;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    .hide { display: none !important; }
-    .admin-only { display: none !important; }
-    body.modo-admin .admin-only { display: inline-flex !important; }
-    .topbar { background: #0f172a; color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 3px solid var(--ok); }
-    .brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .brand-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; background: #ffffff; padding: 4px; border: 1px solid rgba(255,255,255,.18); flex-shrink: 0; }
-    .brand-fallback { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #16a34a, #0f172a); color: #fff; font-weight: 800; font-size: .95rem; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); flex-shrink: 0; }
-    .brand-title { font-weight: 700; font-size: 1.05rem; }
-    .company-meta { font-size: .78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
-    .lock-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .pill { background: rgba(16,185,129,.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
-    .pill-warn { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(251,191,36,.4); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
-    .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    .lock-box { max-width: 420px; margin: 44px auto; }
-    .kpi-label { font-size: .74rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
-    .kpi-val.red { color: var(--danger); }
-    .kpi-sub { font-size: .82rem; color: var(--muted); margin-top: 6px; min-height: 1.1em; }
-    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .section-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
-    .section-sub { font-size: .84rem; color: var(--muted); margin: 2px 0 0; }
-    .badge-count { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    label { display: block; font-size: .8rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .95rem; background: #fff; color: var(--text); }
-    .shift-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
-    .shift-btn { padding: 5px 10px; font-size: .78rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-weight: 600; }
-    .condos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-    .condo-btn { border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px 8px; cursor: pointer; text-align: center; }
-    .condo-btn .dot { width: 24px; height: 24px; border-radius: 999px; margin: 0 auto 6px; display: grid; place-items: center; border: 2px solid #cbd5e1; font-size: .8rem; font-weight: 800; color: transparent; }
-    .condo-btn .name { font-size: .85rem; font-weight: 600; color: #1e293b; }
-    .condo-btn.selected { border-color: var(--danger); background: var(--danger-bg); }
-    .condo-btn.selected .dot { background: var(--danger); border-color: var(--danger); color: #fff; }
-    .condo-btn.selected .name { color: #991b1b; }
-    .actions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: flex-end; }
-    .btn { border: none; border-radius: 8px; padding: 10px 14px; font-size: .88rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn:disabled { opacity: .6; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
-    th, td { border: 1px solid var(--border); padding: 6px; text-align: center; }
-    thead th { background: #0f172a; color: #fff; vertical-align: bottom; }
-    th.vert { height: 92px; padding: 6px 4px; width: 34px; min-width: 34px; }
-    th.vert span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: .72rem; }
-    td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
-    .status-msg { font-size: .84rem; margin-top: 8px; color: #334155; }
-    .status-msg.err { color: var(--danger); font-weight: 600; }
-    @media print {
-      .topbar, #lockScreen, .actions-bar, .shift-row, #refreshBtn, #adminBtn, #lockBtn, #clearAllBtn, #exportExcelBtn, #exportPdfBtn, .admin-only { display: none !important; }
-      body { background: #fff; }
-      .card { border: 1px solid #cbd5e1; box-shadow: none; }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-  </style>
-</head>
-<body>
-  <div id="lockScreen" class="container">
-    <form id="lockForm" class="card lock-box" novalidate>
-      <div class="lock-brand">
-        <img class="brand-logo js-logo" src="./logo.png" alt="Logo RondaGeo" />
-        <div class="brand-fallback js-logo-fallback hide" aria-hidden="true">RG</div>
-        <div>
-          <h2 style="margin:0 0 2px;">RondaGeo — Teste de Rádio HT</h2>
-          <p class="section-sub">Condomínio Colina • 18 Condomínios</p>
-        </div>
-      </div>
-      <p class="company-meta" style="color:#475569;"><span>CNPJ: <strong>70.594.133/0001-19</strong></span><span>(11) 98126-2401</span><span>rondageoqr@gmail.com</span></p>
-      <div style="margin-top:14px;"><label for="pinInput">Senha</label><input id="pinInput" type="password" autocomplete="current-password" placeholder="Digite a senha" required /></div>
-      <div class="actions-bar" style="justify-content:flex-start;"><button id="unlockBtn" class="btn btn-primary" type="submit">Entrar</button></div>
-      <p id="lockError" class="kpi-sub" style="color:var(--danger);" role="alert" aria-live="polite"></p>
-    </form>
-  </div>
 
-  <div id="appScreen" class="hide">
-    <header class="topbar">
-      <div class="brand-wrap">
-        <img class="brand-logo js-logo" src="./logo.png" alt="Logo RondaGeo" />
-        <div class="brand-fallback js-logo-fallback hide" aria-hidden="true">RG</div>
-        <div>
-          <div class="brand-title">RondaGeo — Teste de Rádio HT (COLINA)</div>
-          <div class="company-meta"><span>CNPJ: <strong>70.594.133/0001-19</strong></span><span>Tel: (11) 98126-2401</span><span>rondageoqr@gmail.com</span></div>
-        </div>
-      </div>
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
 
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="pill" id="cloudPill">● Supabase</span>
-        <button id="refreshBtn" class="btn btn-soft" type="button" style="padding:6px 10px;font-size:.8rem;">Atualizar</button>
-        <button id="adminBtn" class="btn btn-soft" type="button" style="padding:6px 10px;font-size:.8rem;">Admin</button>
-        <button id="lockBtn" class="btn btn-soft" type="button" style="padding:6px 10px;font-size:.8rem;">Bloquear</button>
-      </div>
-    </header>
+    .hide {
+      display: none !important;
+    }
 
-    <main class="container">
-      <div class="grid-3">
-        <div class="card"><div class="kpi-label">Testes Realizados</div><div class="kpi-val" id="kpiTotal">0</div><div class="kpi-sub">Chamadas gravadas</div></div>
-        <div class="card"><div class="kpi-label">Total de Falhas (X)</div><div class="kpi-val red" id="kpiFails">0</div><div class="kpi-sub">Não atenderam ao rádio</div></div>
-        <div class="card"><div class="kpi-label">Mais Falhas</div><div class="kpi-val" id="kpiTop" style="font-size:1.15rem;margin-top:12px;">—</div><div class="kpi-sub" id="kpiTopSub">Nenhum registro</div></div>
-      </div>
+    .admin-only {
+      display: none !important;
+    }
 
-      <section class="card">
-        <div class="section-head">
-          <div><h3 class="section-title">Novo Registro de Teste de Rádio HT</h3><p class="section-sub">Toque na bolinha dos condomínios que não atenderam.</p></div>
-          <span class="badge-count" id="selectedCount">0 selecionados</span>
-        </div>
-        <div class="form-row">
-          <div><label for="dateInput">Data</label><input id="dateInput" type="date" /></div>
-          <div><label for="timeInput">Hora</label><input id="timeInput" type="time" /><div class="shift-row"><button type="button" class="shift-btn" data-hora="04:00">04:00</button><button type="button" class="shift-btn" data-hora="14:00">14:00</button><button type="button" class="shift-btn" data-hora="20:00">20:00</button></div></div>
-          <div><label for="operatorInput">Operador / Observação</label><input id="operatorInput" type="text" placeholder="Ex.: Operador Carlos" /></div>
-        </div>
-        <div id="condosGrid" class="condos-grid"></div>
-        <div class="actions-bar">
-          <button id="clearSelBtn" class="btn btn-soft" type="button">Limpar</button>
-          <button id="saveBtn" class="btn btn-primary" type="button">Salvar Registro</button>
-        </div>
-        <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-      </section>
+    body.modo-admin .admin-only {
+      display: inline-flex !important;
+    }
 
-      <section class="card">
-        <div class="section-head">
-          <div><h3 class="section-title">Histórico de Chamadas</h3><p class="section-sub">X vermelho indica que o condomínio não atendeu.</p></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="exportExcelBtn" class="btn btn-soft admin-only" type="button">Exportar Excel</button>
-            <button id="exportPdfBtn" class="btn btn-soft admin-only" type="button">Exportar PDF</button>
-            <button id="clearAllBtn" class="btn btn-danger-soft admin-only" type="button">Apagar Tudo</button>
-          </div>
-        </div>
-        <div class="table-wrap"><table><thead><tr id="tableHeadRow"><th>Data</th><th>Hora</th><th>Operador</th></tr></thead><tbody id="tableBody"></tbody></table></div>
-      </section>
-    </main>
-  </div>
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--ok);
+    }
 
-  <script>
-    (() => {
-      const SENHA_CONDOMINIO = "colina123", SENHA_ADMIN = "admin123", AUTH_KEY = "rondageo_colina_auth_v1";
-      const SUPABASE_URL = "https://kvncyptuadnuubtsprec.supabase.co";
-      const SUPABASE_ANON_KEY = "sb_publishable_YcXgCJohjWi3dAA0sH9uKg_4Ux_WNMg";
-      const TABELA = "chamadas_ht", CONDOMINIO = "colina";
-      const CONDOMINIOS = [
-        "Acácia", "Benne Sonanz", "Dalia", "Liberty", "Saint Etienne", "San Antonio",
-        "San Marco", "San Paolo", "San Pedro", "Santa Barbara", "Santa Clara", "Santa Marcel",
-        "Paradiso", "Piazza Del Sole", "Primula", "Santorino", "Verti Vita", "Vila Flores"
-      ];
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-      const $ = (id) => document.getElementById(id);
-      const selected = new Set();
-      let logs = [];
-      let isAdmin = false;
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      flex-shrink: 0;
+    }
 
-      document.querySelectorAll(".js-logo").forEach((img) => {
-        const fallback = img.parentElement?.querySelector(".js-logo-fallback");
-        const showFallback = () => {
-          img.classList.add("hide");
-          if (fallback) fallback.classList.remove("hide");
-        };
-        img.addEventListener("error", showFallback);
-        if (img.complete && img.naturalWidth === 0) showFallback();
-      });
+    .brand-fallback {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #16a34a, #0f172a);
+      color: #fff;
+      font-weight: 800;
+      font-size: .95rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .22);
+      flex-shrink: 0;
+    }
 
-      const safeGet = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
-      const safeSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
-      const safeRemove = (k) => { try { sessionStorage.removeItem(k); } catch {} };
-      const headers = () => ({ apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" });
-      const setCloud = (ok, txt) => { $("cloudPill").textContent = txt; $("cloudPill").className = ok ? "pill" : "pill-warn"; };
-      const setMsg = (t, isErr = false) => { $("statusMsg").textContent = t; $("statusMsg").className = isErr ? "status-msg err" : "status-msg"; };
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
 
-      function setAdminMode(active) {
-        isAdmin = !!active;
-        document.body.classList.toggle("modo-admin", isAdmin);
-        if (isAdmin) safeSet(AUTH_KEY, "admin");
-        else if (!safeGet(AUTH_KEY)) safeSet(AUTH_KEY, "user");
-      }
+    .company-meta {
+      font-size: .78rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 4px;
+    }
 
-      function requireAdmin(acao) {
-        if (isAdmin || document.body.classList.contains("modo-admin")) return true;
-        const digitada = (prompt(`Acesso restrito ao Administrador para ${acao}. Digite a senha ADM:`) || "").trim();
-        if (!digitada) return false;
-        if (digitada === SENHA_ADMIN) {
-          setAdminMode(true);
-          setMsg("Modo Admin ativado.");
-          return true;
-        }
-        setMsg("Senha de administrador incorreta.", true);
-        return false;
-      }
+    .lock-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
 
-      async function parseSbError(res) {
-        let detail = "";
-        try { const j = await res.json(); detail = j.message || j.error_description || j.hint || ""; } catch {}
-        return detail ? `HTTP ${res.status} (${detail})` : `HTTP ${res.status}`;
-      }
+    .pill {
+      background: rgba(16, 185, 129, .16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, .35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
 
-      async function sbFetchLogs() {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABELA}?condominio=eq.${encodeURIComponent(CONDOMINIO)}&order=created_at.desc`, { headers: headers() });
-        if (!res.ok) throw new Error(await parseSbError(res));
-        const rows = await res.json();
-        return rows.map((x) => ({ data: x.data_chamada, hora: x.hora_chamada, operador: x.operador || "", fails: Array.isArray(x.fails) ? x.fails : [] }));
-      }
+    .pill-warn {
+      background: rgba(245, 158, 11, .18);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, .4);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+    }
 
-      async function sbInsertLog(item) {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABELA}`, {
-          method: "POST", headers: { ...headers(), Prefer: "return=representation" },
-          body: JSON.stringify({ condominio: CONDOMINIO, data_chamada: item.data, hora_chamada: item.hora, operador: item.operador, fails: item.fails })
-        });
-        if (!res.ok) throw new Error(await parseSbError(res));
-      }
+    .container {
+      max-width: 1180px;
+      margin: 18px auto;
+      padding: 0 14px 36px;
+    }
 
-      async function sbClearLogs() {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABELA}?condominio=eq.${encodeURIComponent(CONDOMINIO)}`, { method: "DELETE", headers: headers() });
-        if (!res.ok) throw new Error(await parseSbError(res));
-      }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
 
-      async function syncLogs(msg = "") {
-        try {
-          setCloud(true, "● Sincronizando...");
-          logs = await sbFetchLogs();
-          setCloud(true, "● Supabase");
-          renderAll();
-          if (msg) setMsg(msg);
-        } catch (err) {
-          setCloud(false, "● Erro SB");
-          setMsg(`Falha no Supabase: ${err.message}`, true);
-        }
-      }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
 
-      function showApp(admin) {
-        setAdminMode(admin);
-        $("lockScreen").classList.add("hide");
-        $("appScreen").classList.remove("hide");
-        $("lockError").textContent = "";
-        syncLogs();
-      }
+    .lock-box {
+      max-width: 420px;
+      margin: 44px auto;
+    }
 
-      function showLock(msg = "") {
-        isAdmin = false;
-        document.body.classList.remove("modo-admin");
-        $("appScreen").classList.add("hide");
-        $("lockScreen").classList.remove("hide");
-        safeRemove(AUTH_KEY);
-        $("pinInput").value = "";
-        $("lockError").textContent = msg;
-      }
+    .kpi-label {
+      font-size: .74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
 
-      function csvEscape(val) {
-        const s = String(val ?? "").replace(/"/g, '""');
-        return `"${s}"`;
-      }
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
 
-      function exportarExcel() {
-        if (!requireAdmin("exportar Excel")) return;
-        const header = ["Data", "Hora", "Operador", ...CONDOMINIOS];
-        const lines = [header.map(csvEscape).join(";")];
-        logs.forEach((item) => {
-          const fs = new Set(item.fails || []);
-          const row = [item.data, item.hora, item.operador || "", ...CONDOMINIOS.map((c) => (fs.has(c) ? "X" : ""))];
-          lines.push(row.map(csvEscape).join(";"));
-        });
-        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `rondageo-colina-ht-${new Date().toISOString().slice(0, 10)}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        setMsg("Planilha Excel (.csv) exportada.");
-      }
+    .kpi-val.red {
+      color: var(--danger);
+    }
 
-      function exportarPDF() {
-        if (!requireAdmin("exportar PDF")) return;
-        setMsg("Abrindo visualização de impressão para salvar como PDF...");
-        window.print();
-      }
+    .kpi-sub {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-top: 6px;
+      min-height: 1.1em;
+    }
 
-      $("lockForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const s = ($("pinInput").value || "").trim();
-        if (!s) return ($("lockError").textContent = "Digite a senha.");
-        if (s === SENHA_ADMIN) { safeSet(AUTH_KEY, "admin"); return showApp(true); }
-        if (s === SENHA_CONDOMINIO) { safeSet(AUTH_KEY, "user"); return showApp(false); }
-        $("lockError").textContent = "Senha incorreta.";
-      });
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
 
-      $("lockBtn").addEventListener("click", () => showLock("Sessão bloqueada."));
-      $("refreshBtn").addEventListener("click", () => syncLogs("Histórico atualizado."));
-      $("adminBtn").addEventListener("click", () => {
-        if (isAdmin) {
-          setAdminMode(false);
-          safeSet(AUTH_KEY, "user");
-          return setMsg("Modo Admin desativado.");
-        }
-        const d = (prompt("Senha de administrador:") || "").trim();
-        if (d === SENHA_ADMIN) {
-          setAdminMode(true);
-          setMsg("Modo Admin ativado. Excel e PDF liberados.");
-        } else if (d) {
-          setMsg("Senha inválida.", true);
-        }
-      });
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
 
-      $("exportExcelBtn").addEventListener("click", exportarExcel);
-      $("exportPdfBtn").addEventListener("click", exportarPDF);
+    .section-sub {
+      font-size: .84rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
 
-      function buildGrid() {
-        $("condosGrid").innerHTML = "";
-        CONDOMINIOS.forEach((n) => {
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "condo-btn";
-          b.innerHTML = `<div class="dot">✕</div><div class="name">${n}</div>`;
-          b.addEventListener("click", () => {
-            selected.has(n) ? (selected.delete(n), b.classList.remove("selected")) : (selected.add(n), b.classList.add("selected"));
-            $("selectedCount").textContent = `${selected.size} selecionados`;
-          });
-          $("condosGrid").appendChild(b);
-        });
-      }
+    .badge-count {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
 
-      function buildHeader() {
-        const h = $("tableHeadRow");
-        h.innerHTML = "<th>Data</th><th>Hora</th><th>Operador</th>";
-        CONDOMINIOS.forEach((c) => { const t = document.createElement("th"); t.className = "vert"; t.innerHTML = `<span>${c}</span>`; h.appendChild(t); });
-      }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
 
-      function renderAll() {
-        const counts = {};
-        let totalFails = 0;
-        logs.forEach((item) => (item.fails || []).forEach((c) => { counts[c] = (counts[c] || 0) + 1; totalFails++; }));
-        $("kpiTotal").textContent = String(logs.length);
-        $("kpiFails").textContent = String(totalFails);
+    label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
 
-        const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-        $("kpiTop").textContent = top ? top[0] : "—";
-        $("kpiTopSub").textContent = top ? `${top[1]} falha(s) no período` : "Nenhum registro";
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: .95rem;
+      background: #fff;
+      color: var(--text);
+    }
 
-        const tb = $("tableBody");
-        if (!logs.length) { tb.innerHTML = `<tr><td colspan="${3 + CONDOMINIOS.length}" style="padding:16px;color:#64748b;">Nenhum registro ainda.</td></tr>`; return; }
-        tb.innerHTML = logs.map((item) => {
-          const fs = new Set(item.fails || []);
-          const cols = CONDOMINIOS.map((c) => fs.has(c) ? `<td class="fail-cell">X</td>` : `<td></td>`).join("");
-          return `<tr><td>${item.data}</td><td>${item.hora}</td><td>${item.operador || "—"}</td>${cols}</tr>`;
-        }).join("");
-      }
+    .shift-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
 
-      document.querySelectorAll(".shift-btn").forEach((b) => b.addEventListener("click", () => { $("timeInput").value = b.dataset.hora || ""; }));
-      $("clearSelBtn").addEventListener("click", () => { selected.clear(); document.querySelectorAll(".condo-btn.selected").forEach((b) => b.classList.remove("selected")); $("selectedCount").textContent = "0 selecionados"; setMsg(""); });
-      $("saveBtn").addEventListener("click", async () => {
-        const d = $("dateInput").value, h = $("timeInput").value;
-        if (!d || !h) return setMsg("Preencha data e hora.", true);
-        $("saveBtn").disabled = true;
-        try { await sbInsertLog({ data: d, hora: h, operador: ($("operatorInput").value || "").trim(), fails: Array.from(selected) }); $("clearSelBtn").click(); await syncLogs("Registro salvo no Supabase."); }
-        catch (err) { setMsg(`Erro ao gravar: ${err.message}`, true); }
-        finally { $("saveBtn").disabled = false; }
-      });
-      $("clearAllBtn").addEventListener("click", async () => {
-        if (!requireAdmin("apagar o histórico")) return;
-        if (!confirm("Apagar todo o histórico?")) return;
-        $("clearAllBtn").disabled = true;
-        try { await sbClearLogs(); await syncLogs("Histórico apagado."); }
-        catch (err) { setMsg(`Erro ao apagar: ${err.message}`, true); }
-        finally { $("clearAllBtn").disabled = false; }
-      });
+    .shift-btn {
+      padding: 5px 10px;
+      font-size: .78rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+    }
 
-      const now = new Date();
-      $("dateInput").value = now.toISOString().slice(0, 10);
-      $("timeInput").value = now.toTimeString().slice(0, 5);
-      buildGrid(); buildHeader();
-      const auth = safeGet(AUTH_KEY);
-      auth === "admin" ? showApp(true) : auth === "user" ? showApp(false) : showLock();
-    })();
-  </script>
-</body>
-</html>
+    .condos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .condo-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .condo-btn .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      margin: 0 auto 6px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #cbd5e1;
+      font-size: .8rem;
+      font-weight: 800;
+      color: transparent;
+    }
+
+    .condo-btn .name {
+      font-size: .85rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .condo-btn.selected {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .condo-btn.selected .dot {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .condo-btn.selected .name {
+      color: #991b1b;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px;
+      text-align: center;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #fff;
+      vertical-align: bottom;
+    }
+
+    th.vert {
+      height: 92px;
+      padding: 6px 4px;
+      width: 34px;
+      min-width: 34px;
+    }
+
+    th.vert span {
+      writing-mode: vertical-rl;
+      transform

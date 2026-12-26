@@ -15,8 +15,12 @@
     .admin-only { display: none !important; }
     body.modo-admin .admin-only { display: inline-flex !important; }
     .topbar { background: #0f172a; color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 3px solid var(--ok); }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; background: #ffffff; padding: 4px; border: 1px solid rgba(255,255,255,.18); flex-shrink: 0; }
+    .brand-fallback { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, #16a34a, #0f172a); color: #fff; font-weight: 800; font-size: .95rem; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); flex-shrink: 0; }
     .brand-title { font-weight: 700; font-size: 1.05rem; }
     .company-meta { font-size: .78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+    .lock-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .pill { background: rgba(16,185,129,.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
     .pill-warn { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(251,191,36,.4); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
     .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
@@ -63,8 +67,14 @@
 <body>
   <div id="lockScreen" class="container">
     <form id="lockForm" class="card lock-box" novalidate>
-      <h2 style="margin:0 0 6px;">RondaGeo — Teste de Rádio HT</h2>
-      <p class="section-sub">Condomínio Colina • 18 Condomínios</p>
+      <div class="lock-brand">
+        <img class="brand-logo js-logo" src="./logo.png" alt="Logo RondaGeo" />
+        <div class="brand-fallback js-logo-fallback hide" aria-hidden="true">RG</div>
+        <div>
+          <h2 style="margin:0 0 2px;">RondaGeo — Teste de Rádio HT</h2>
+          <p class="section-sub">Condomínio Colina • 18 Condomínios</p>
+        </div>
+      </div>
       <p class="company-meta" style="color:#475569;"><span>CNPJ: <strong>70.594.133/0001-19</strong></span><span>(11) 98126-2401</span><span>rondageoqr@gmail.com</span></p>
       <div style="margin-top:14px;"><label for="pinInput">Senha</label><input id="pinInput" type="password" autocomplete="current-password" placeholder="Digite a senha" required /></div>
       <div class="actions-bar" style="justify-content:flex-start;"><button id="unlockBtn" class="btn btn-primary" type="submit">Entrar</button></div>
@@ -74,9 +84,13 @@
 
   <div id="appScreen" class="hide">
     <header class="topbar">
-      <div>
-        <div class="brand-title">RondaGeo — Teste de Rádio HT (COLINA)</div>
-        <div class="company-meta"><span>CNPJ: <strong>70.594.133/0001-19</strong></span><span>Tel: (11) 98126-2401</span><span>rondageoqr@gmail.com</span></div>
+      <div class="brand-wrap">
+        <img class="brand-logo js-logo" src="./logo.png" alt="Logo RondaGeo" />
+        <div class="brand-fallback js-logo-fallback hide" aria-hidden="true">RG</div>
+        <div>
+          <div class="brand-title">RondaGeo — Teste de Rádio HT (COLINA)</div>
+          <div class="company-meta"><span>CNPJ: <strong>70.594.133/0001-19</strong></span><span>Tel: (11) 98126-2401</span><span>rondageoqr@gmail.com</span></div>
+        </div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="pill" id="cloudPill">● Supabase</span>
@@ -138,6 +152,16 @@
       const $ = (id) => document.getElementById(id);
       const selected = new Set();
       let logs = [];
+
+      document.querySelectorAll(".js-logo").forEach((img) => {
+        const fallback = img.parentElement?.querySelector(".js-logo-fallback");
+        const showFallback = () => {
+          img.classList.add("hide");
+          if (fallback) fallback.classList.remove("hide");
+        };
+        img.addEventListener("error", showFallback);
+        if (img.complete && img.naturalWidth === 0) showFallback();
+      });
 
       const safeGet = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
       const safeSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };

@@ -71,4 +71,73 @@
     .print-header {
       display: none;
       justify-content: space-between;
-      align-items
+      align-items: flex-start;
+      border-bottom: 2px solid #16a34a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+    .print-header h1 { margin: 0; font-size: 1.25rem; color: #0f172a; }
+    .print-header .tagline { margin: 2px 0 0; font-size: 0.85rem; color: #15803d; font-weight: 700; }
+    .print-header .meta { text-align: right; font-size: 0.8rem; color: #334155; line-height: 1.45; }
+    .kpi-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
+    .kpi-val.red { color: var(--danger); }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .section-sub { font-size: 0.84rem; color: var(--muted); margin: 2px 0 0; }
+    .badge-count {
+      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input[type="date"], input[type="text"], input[type="password"] {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #fff; color: var(--text);
+    }
+    .shift-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .shift-btn {
+      padding: 5px 10px; font-size: 0.78rem; border-radius: 6px;
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer; font-weight: 600;
+    }
+    .condos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 8px; }
+    .condo-btn {
+      border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px 8px;
+      cursor: pointer; text-align: center; transition: 0.12s ease;
+    }
+    .condo-btn .dot {
+      width: 22px; height: 22px; border-radius: 999px; margin: 0 auto 6px;
+      display: grid; place-items: center; border: 2px solid #cbd5e1; font-size: 0.75rem; font-weight: 800; color: transparent;
+    }
+    .condo-btn .name { font-size: 0.84rem; font-weight: 600; color: #1e293b; }
+    .condo-btn.selected { border-color: var(--danger); background: var(--danger-bg); }
+    .condo-btn.selected .dot { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .condo-btn.selected .name { color: #991b1b; }
+    .actions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+    .btn {
+      border: none; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { border: 1px solid var(--border); padding: 6px; text-align: center; }
+    thead th { background: #0f172a; color: #fff; vertical-align: bottom; }
+    th.sticky-col, td.sticky-col { position: sticky; left: 0; z-index: 2; background: #fff; }
+    thead th.sticky-col { background: #0f172a; z-index: 3; }
+    th.sticky-hora, td.sticky-hora { position: sticky; left: 68px; z-index: 2; background: #fff; }
+    thead th.sticky-hora { background: #0f172a; z-index: 3; }
+    th.vert { height: 78px; padding: 6px 4px; width: 34px; min-width: 34px; }
+    th.vert span {
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      white-space: nowrap; font-size: 0.72rem; font-weight: 600;
+    }
+    td.fail-cell { background: var(--danger-bg); color: var(--danger); font-weight: 800; }
+    .footer-note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 18px; line-height: 1.5; }
+    .footer-note a { color: var(--primary); text-decoration: underline; }
+    .lock-box { max-width: 420px; margin

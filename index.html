@@ -166,6 +166,11 @@
 <body>
   <div id="lockScreen" class="container">
     <div class="card lock-box">
+      <img
+        src="https://kvncyptuadnuubtsprec.supabase.co/storage/v1/object/public/logos/file_00000000c47c920eb467a4678591750c.png"
+        alt="RondaGeo"
+        style="display:block;max-width:220px;width:100%;height:auto;margin:0 auto 12px;border-radius:8px;"
+      />
       <h2 style="margin:0 0 6px;">RondaGeo — Rondas Inteligentes</h2>
       <p class="section-sub" id="lockClientLabel"></p>
       <p class="company-meta" style="color:#475569;">
@@ -322,6 +327,9 @@
     const AUTH_KEY = `rondageo_ht_auth_${clienteSlug}`;
     const ADMIN_KEY = `rondageo_ht_admin_${clienteSlug}`;
 
+    const SUPABASE_URL = "https://kvncyptuadnuubtsprec.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_COLE_AQUI_SUA_CHAVE_COMPLETA";
+
     let registros = [];
     let selecionados = new Set();
     let modoAdmin = false;
@@ -345,6 +353,25 @@
 
     function guardarRegistros() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+    }
+
+    async function sincronizarRegistroHT(registro) {
+      if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("COLE_AQUI")) return;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/checklist_ht_registros`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            Prefer: "return=representation"
+          },
+          body: JSON.stringify({ ...registro, cliente_slug: clienteSlug })
+        });
+        if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
+      } catch (err) {
+        console.warn("Sincronização Supabase pendente (salvo localmente):", err);
+      }
     }
 
     function formatDataCurta(iso) {
@@ -450,17 +477,21 @@
       });
 
       document.getElementById("saveBtn").addEventListener("click", () => {
-        registros.unshift({
+        const novoRegistro = {
           id: Date.now(),
           data: document.getElementById("dataInput").value || new Date().toISOString().slice(0, 10),
           hora: document.getElementById("horaInput").value.trim() || "20:00",
           obs: document.getElementById("obsInput").value.trim(),
           falhas: Array.from(selecionados)
-        });
+        };
+        registros.unshift(novoRegistro);
         guardarRegistros();
+        sincronizarRegistroHT(novoRegistro);
         selecionados.clear();
         document.getElementById("obsInput").value = "";
-        renderCondos(); renderKPIs(); renderMatriz();
+        renderCondos();
+        renderKPIs();
+        renderMatriz();
       });
 
       document.getElementById("csvBtn").addEventListener("click", exportarCSV);
@@ -471,11 +502,14 @@
         if (prompt("Digite APAGAR para confirmar:") !== "APAGAR") return;
         registros = [];
         guardarRegistros();
-        renderKPIs(); renderMatriz();
+        renderKPIs();
+        renderMatriz();
       });
 
       carregarRegistros();
-      renderCondos(); renderKPIs(); renderMatriz();
+      renderCondos();
+      renderKPIs();
+      renderMatriz();
     }
 
     function setAuthState(isAuth) {
@@ -509,37 +543,8 @@
       document.getElementById("pinInput").value = "";
       setAuthState(false);
     });
-const SUPABASE_URL = "https://kvncyptuadnuubtsprec.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_COLE_AQUI_SUA_CHAVE_COMPLETA";
-const CLIENTE_SLUG = "colina";
-const LOCAL_KEY = `rondageo_ht_registros_${CLIENTE_SLUG}`;
 
-async function salvarRegistroHT(payload) {
-  const registro = { ...payload, cliente_slug: CLIENTE_SLUG };
-  const locais = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
-  locais.unshift(registro);
-  localStorage.setItem(LOCAL_KEY, JSON.stringify(locais));
-
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/checklist_ht_registros`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      Prefer: "return=representation",
-    },
-    body: JSON.stringify(registro),
-  });
-
-  if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
-  return res.json();
-}
-
-setAuthState(sessionStorage.getItem(AUTH_KEY) === "1");
-</script>
+    setAuthState(sessionStorage.getItem(AUTH_KEY) === "1");
+  </script>
 </body>
 </html>
-
-  
-
-  

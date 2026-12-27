@@ -3,114 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RondaGeo — Teste de HTs</title>
+  <title>RondaGeo — Teste de Rádio HT (Colina)</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 24px; background: #0f172a; color: #f8fafc; }
-    .card {
-      max-width: 400px; margin: 40px auto; padding: 20px;
-      background: #1e293b; border-radius: 12px; border: 1px solid #334155;
+    :root {
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --border: #e2e8f0; --primary: #2563eb; --danger: #dc2626; --danger-bg: #fef2f2; --ok: #16a34a;
     }
-    h2 { margin: 0 0 14px; font-size: 18px; }
-    .field { position: relative; display: flex; align-items: center; gap: 8px; }
-    input[type="password"], input[type="text"] {
-      width: 100%; padding: 12px 44px 12px 12px; border-radius: 8px;
-      border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 16px;
-    }
-    .toggle-btn {
-      position: absolute; right: 8px; background: transparent; border: 0;
-      color: #94a3b8; cursor: pointer; padding: 6px 8px; font-size: 13px;
-    }
-    .actions { display: flex; gap: 10px; margin-top: 14px; }
-    button.primary {
-      flex: 1; padding: 12px; border: 0; border-radius: 8px;
-      background: #2563eb; color: #fff; font-weight: 600; cursor: pointer;
-    }
-    button.secondary {
-      padding: 12px 14px; border: 1px solid #475569; border-radius: 8px;
-      background: transparent; color: #e2e8f0; cursor: pointer;
-    }
-    .msg { margin-top: 10px; font-size: 13px; min-height: 18px; color: #fbbf24; }
-    .ok { color: #4ade80; }
-  </style>
-</head>
-<body>
-  <form id="htSenhaForm" class="card" autocomplete="off" novalidate>
-    <h2>RondaGeo — Senha do Teste de HTs</h2>
-
-    <div class="field">
-      <input
-        id="htSenhaInput"
-        type="password"
-        name="ht_senha_liberacao"
-        placeholder="Digite a senha"
-        autocomplete="new-password"
-        autocapitalize="off"
-        autocorrect="off"
-        spellcheck="false"
-        required
-      />
-      <button type="button" id="toggleSenhaBtn" class="toggle-btn" aria-label="Mostrar ou ocultar senha">
-        Ver
-      </button>
-    </div>
-
-    <div class="actions">
-      <button type="submit" class="primary">Confirmar</button>
-      <button type="button" id="limparSenhaBtn" class="secondary">Limpar</button>
-    </div>
-
-    <div id="htSenhaMsg" class="msg" role="status" aria-live="polite"></div>
-  </form>
-
-  <script>
-    (() => {
-      const form = document.getElementById("htSenhaForm");
-      const input = document.getElementById("htSenhaInput");
-      const toggleBtn = document.getElementById("toggleSenhaBtn");
-      const clearBtn = document.getElementById("limparSenhaBtn");
-      const msg = document.getElementById("htSenhaMsg");
-
-      // Mantém o valor estável sem disparar resets externos
-      let senhaAtual = "";
-
-      input.addEventListener("input", (e) => {
-        senhaAtual = e.target.value;
-        msg.textContent = "";
-        msg.classList.remove("ok");
-      });
-
-      toggleBtn.addEventListener("click", () => {
-        const mostrar = input.type === "password";
-        input.type = mostrar ? "text" : "password";
-        toggleBtn.textContent = mostrar ? "Ocultar" : "Ver";
-        input.focus({ preventScroll: true });
-      });
-
-      clearBtn.addEventListener("click", () => {
-        senhaAtual = "";
-        input.value = "";
-        msg.textContent = "";
-        msg.classList.remove("ok");
-        input.focus();
-      });
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const valor = input.value.trim();
-        if (!valor) {
-          msg.textContent = "Digite a senha antes de confirmar.";
-          input.focus();
-          return;
-        }
-
-        // Integre aqui sua validação real de HT (ex.: validarSenhaHT(valor))
-        msg.textContent = "Senha mantida e validada para o teste de HT.";
-        msg.classList.add("ok");
-      });
-    })();
-  </script>
-</body>
-</html>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .hide { display: none !important; }
+    .admin-only { display: none !important; }
+    body.modo-admin .admin-only { display: inline-flex !important; }
+    .topbar { background: #0f172a; color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 3px solid var(--ok); }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .logo-box { width: 44px; height: 44px; border-radius: 10px; background: #1e293b; border: 1px solid rgba(255,255,255,.16); display: grid; place-items: center; flex-shrink: 0; }
+    .brand-title { font-weight: 700; font-size: 1.05rem; }
+    .company-meta { font-size: .78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+    .pill { background: rgba(16,185,129,.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+    .pill-warn { background: rgba(245,158,11,.18); color: #fcd34d; border: 1px solid rgba(251,191,36,.4); padding: 5px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+    .btn-admin-on { background: #16a34a !important; color: #fff !important; border-color: #15803d !important; }
+    .container { max-width: 1180px; margin: 18px auto; padding: 0 14px 36px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .lock-box { max-width: 420px; margin: 44px auto; }
+    .lock-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .kpi-label { font-size: .74rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; margin-top: 6px; }
+    .kpi-val.red { color: var(--danger); }
+    .kpi-sub { font-size: .82rem; color: var(--muted); margin-top: 6px; min-height: 1.1em; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .section-sub { font-size: .84rem; color: var(--muted); margin: 2px 0 0; }
+    .badge-count { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: .8rem; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .95rem; background: #fff; color: var(--text); }
+    .shift-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .shift-btn { padding: 5px 10px; font-size: .78rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer; font-weight: 600; }
+    .condos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .condo-btn { border: 1px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 10px 8px; cursor: pointer; text-align: center; }
+    .condo-btn .dot { width: 24px; height: 24px; border-radius: 999px; margin: 0 auto 6px; display: grid; place-items: center; border: 2px solid #cbd5e1; font-size: .8rem; font-weight: 800; color: transparent; }
+    .condo-btn .name { font-size: .85rem; font-weight: 600; color: #1e293b; }
+    .condo-btn.selected { border-color: var(--danger); background: var(--danger-bg); }
+    .condo-btn.selected .dot { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .condo-btn.selected .name { color: #991b1b; }
+    .actions-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+    .btn { border: none; border-radius: 8px; padding: 10px 14px; font-size: .88rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    

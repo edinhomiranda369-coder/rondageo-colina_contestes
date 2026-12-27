@@ -248,10 +248,42 @@
         a.remove();
         URL.revokeObjectURL(url);
         setMsg("Planilha Excel (.csv) exportada.");
-      }
+      }let exportingPdf = false;
 
-      function exportPdfReport() {
-        if (!isAdmin()) return setMsg("Exportação restrita ao administrador.", true);
+function exportPdfReport() {
+  if (!isAdmin()) return setMsg("Exportação restrita ao administrador.", true);
+  if (exportingPdf) return;
+
+  const btn = $("exportPdfBtn");
+  exportingPdf = true;
+  if (btn) btn.disabled = true;
+
+  try {
+    const totalFails = logs.reduce((acc, item) => acc + (item.fails || []).length, 0);
+    const bodyRows = logs.length
+      ? logs.map((item) => {
+          const fs = new Set(item.fails || []);
+          const cells = CONDOMINIOS.map((c) => (fs.has(c) ? `<td class="x">X</td>` : `<td></td>`)).join("");
+          return `<tr><td>${escHtml(item.data)}</td><td>${escHtml(item.hora)}</td><td>${escHtml(item.operador \vert{}\vert{} "—")}</td>${cells}</tr>`;
+        }).join("")
+      : `<tr><td colspan="${3 + CONDOMINIOS.length}" style="padding:14px;color:#64748b;">Nenhum registro encontrado.</td></tr>`;
+
+    const htmlDoc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>RondaGeo Colina — PDF</title><style>
+      body{font-family:Arial,sans-serif;margin:12px;color:#0f172a}
+      h2{margin:0 0 4px;font-size:16px}
+      .meta{font-size:11px;color:#475569;margin-bottom:10px}
+      table{width:100%;border-collapse:collapse;font-size:9px;table-layout:fixed}
+      th,td{border:1px solid #cbd5e1;padding:3px;text-align:center;overflow:hidden}
+      thead th{background:#0f172a;color:#fff}
+      th.v{height:72px;width:24px}
+      th.v span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:inline-block}
+      td.x{background:#fef2f2;color:#dc2626;font-weight:700}
+      @page{size:landscape;margin:8mm}
+    
+
+
+      
+        
         const win = window.open("", "_blank", "noopener,noreferrer");
         if (!win) return setMsg("Permita pop-ups no Chrome para gerar o PDF.", true);
 

@@ -248,42 +248,70 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        setMsg("Planilha Excel (.csv) exportada.");
-      }
-
-      function exportPdfReport() {
+        setMsg("Planilha Excel (.csv) exportada.");}      function exportPdfReport() {
         if (!isAdmin()) return setMsg("Exportação restrita ao administrador.", true);
-        const win = window.open("", "_blank", "noopener,noreferrer");
-        if (!win) return setMsg("Permita pop-ups no Chrome para gerar o PDF.", true);
+        const jsPdfLib = window.jspdf && window.jspdf.jsPDF;
+        if (!jsPdfLib) return setMsg("Biblioteca jsPDF não carregada.", true);
 
+        const doc = new jsPdfLib({ orientation: "landscape", unit: "mm", format: "a4" });
         const totalFails = logs.reduce((acc, item) => acc + (item.fails || []).length, 0);
-        const headCells = ["Data", "Hora", "Operador", ...CONDOMINIOS.map((c) => `<th class="v"><span>${escHtml(c)}</span></th>`)].join("");
-        const bodyRows = logs.length
+        const stamp = new Date().toISOString().slice(0, 10);
+
+        doc.setFontSize(13);
+        doc.text("RondaGeo — Teste de Rádio HT (COLINA)", 10, 12);
+
+        doc.setFontSize(8.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text(
+          `CNPJ: 70.594.133/0001-19 | Tel: (11) 98126-2401 | rondageoqr@gmail.com | Testes: ${logs.length} | Falhas (X): ${totalFails}`,
+          10,
+          18
+        );
+        doc.setTextColor(15, 23, 42);
+
+        const head = [["Data", "Hora", "Operador", ...CONDOMINIOS, "Total"]];
+        const body = logs.length
           ? logs.map((item) => {
               const fs = new Set(item.fails || []);
-              const cells = CONDOMINIOS.map((c) => (fs.has(c) ? `<td class="x">X</td>` : `<td></td>`)).join("");
-              return `<tr><td>${escHtml(item.data)}</td><td>${escHtml(item.hora)}</td><td>${escHtml(item.operador || "—")}</td>${cells}</tr>`;
-            }).join("")
-          : `<tr><td colspan="${3 + CONDOMINIOS.length}" style="padding:14px;color:#64748b;">Nenhum registro encontrado.</td></tr>`;
+              return [
+                item.data || "",
+                item.hora || "",
+                item.operador || "—",
+                ...CONDOMINIOS.map((c) => (fs.has(c) ? "X" : "")),
+                String((item.fails || []).length)
+              ];
+            })
+          : [[{ content: "Nenhum registro encontrado.", colSpan: 4 + CONDOMINIOS.length }]];
 
-        win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>RondaGeo Colina — PDF</title><style>
-          body{font-family:Arial,sans-serif;margin:18px;color:#0f172a}
-          h2{margin:0 0 4px} .meta{font-size:12px;color:#475569;margin-bottom:12px}
-          table{width:100%;border-collapse:collapse;font-size:10px}
-          th,td{border:1px solid #cbd5e1;padding:4px;text-align:center}
-          thead th{background:#0f172a;color:#fff}
-          th.v{height:76px;width:24px} th.v span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
-          td.x{background:#fef2f2;color:#dc2626;font-weight:700}
-          @media print{@page{size:landscape;margin:10mm}}
-        </style></head><body>
-          <h2>RondaGeo — Teste de Rádio HT (COLINA)</h2>
-          <div class="meta">CNPJ: 70.594.133/0001-19 • Tel: (11) 98126-2401 • rondageoqr@gmail.com • Testes: ${logs.length} • Falhas (X): ${totalFails}</div>
-          <table><thead><tr><th>Data</th><th>Hora</th><th>Operador</th>${CONDOMINIOS.map((c) => `<th class="v"><span>${escHtml(c)}</span></th>`).join("")}</tr></thead><tbody>${bodyRows}</tbody></table>
-          <script>window.onload=function(){window.print();};<\/script>
-        </body></html>`);
-        win.document.close();
-        setMsg("Janela de exportação PDF aberta.");
+        if (typeof doc.autoTable === "function") {
+          doc.autoTable({
+            head,
+            body,
+            startY: 22,
+            margin: { left: 8, right: 8 },
+            styles: { fontSize: 6.5, cellPadding: 1.2, halign: "center", valign: "middle" },
+            headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255] },
+            didParseCell: (data) => {
+              if (data.section === "body" && data.column.index >= 3 && data.column.index < 3 + CONDOMINIOS.length && data.cell.raw === "X") {
+                data.cell.styles.fillColor = [254, 242, 242];
+                data.cell.styles.textColor = [220, 38, 38];
+                data.cell.styles.fontStyle = "bold";
+              }
+            }
+          });
+        } else {
+          let y = 26;
+          logs.forEach((item) => {
+            const failsTxt = (item.fails || []).join(", ") || "Nenhuma";
+            doc.text(`${item.data} ${item.hora} | ${item.operador || "—"} | Falhas: ${failsTxt}`, 10, y);
+            y += 5;
+          });
+        }
+
+        doc.save(`rondageo-colina-chamadas-ht-${stamp}.pdf`);
+        setMsg("PDF exportado com sucesso.");
       }
+
 
       function showApp(adminFlag) {
         syncAdminUi(!!adminFlag);

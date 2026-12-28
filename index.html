@@ -1,2 +1,50 @@
-<!-- Colocar no <head> do index.html -->
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+function isAdminAtivo() {
+  return Boolean(
+    document.body.classList.contains("admin-ativo") ||
+    window.modoAdmin === true ||
+    window.adminAtivo === true
+  );
+}
+
+function exportarPDF() {
+  try {
+    if (!isAdminAtivo()) {
+      alert("Apenas o Administrador pode exportar o PDF.");
+      return;
+    }
+
+    const jsPDFClass = window.jspdf && window.jspdf.jsPDF;
+    if (!jsPDFClass) {
+      alert("Biblioteca jsPDF não carregou. Recarregue a página (Ctrl + Shift + R).");
+      return;
+    }
+
+    const doc = new jsPDFClass({ orientation: "landscape", unit: "pt", format: "a4" });
+
+    doc.setFontSize(14);
+    doc.text("RondaGeo — Teste de Rádio HT (Colina)", 40, 36);
+
+    doc.setFontSize(9);
+    doc.text("CNPJ: 70.594.133/0001-19 | Tel: (11) 98126-2401 | rondageoqr@gmail.com", 40, 52);
+
+    const tabela = document.querySelector("#historicoTabela, table");
+    if (!tabela) {
+      alert("Tabela do histórico não encontrada.");
+      return;
+    }
+
+    doc.autoTable({
+      html: tabela,
+      startY: 68,
+      styles: { fontSize: 7, cellPadding: 3 },
+      headStyles: { fillColor: [30, 41, 59] }
+    });
+
+    const dataHoje = new Date().toISOString().slice(0, 10);
+    doc.save(`RondaGeo_Radio_HT_${dataHoje}.pdf`);
+  } catch (err) {
+    console.error("Erro ao gerar PDF:", err);
+    alert("Falha ao gerar o PDF. Veja o Console (F12).");
+  }
+}

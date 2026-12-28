@@ -1,17 +1,105 @@
-<div id="rondageo-brand-header" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#0f172a;color:#ffffff;border-radius:10px;font-family:Arial,sans-serif;">
-  <img
-    src="logo-rondageo.png"
-    alt="RondaGeo"
-    style="height:42px;width:auto;object-fit:contain;border-radius:6px;background:#ffffff;padding:4px;"
-    onerror="this.style.display='none';"
-  />
-  <div>
-    <div style="font-size:18px;font-weight:700;line-height:1.2;">
-      Ronda<span style="color:#ff6b00;">Geo</span>
-      <span style="color:#16a34a;">✓</span>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RondaGeo — Teste de Rádio HT (Colina)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #f1f5f9;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #0f172a;
+    }
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .logo-img {
+      height: 54px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 6px;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .brand-name .ronda { color: #0f172a; }
+    .brand-name .geo { color: #ff6b00; }
+    .check-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #16a34a;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+    }
+    .meta {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand-row">
+      <img
+        src="logo-rondageo.png"
+        alt="Logo RondaGeo"
+        class="logo-img"
+        onerror="this.style.display='none';"
+      />
+      <div class="brand-mark">
+        <span class="brand-name"><span class="ronda">Ronda</span><span class="geo">Geo</span></span>
+        <span class="check-badge" aria-label="Verificado">✓</span>
+      </div>
     </div>
-    <div style="font-size:12px;color:#cbd5e1;">
-      Rondas Inteligentes — Teste de Rádio HT (Colina)
+    <p class="subtitle">Rondas Inteligentes — Teste de Rádio HT (Colina)</p>
+    <div class="meta">
+      CNPJ: 70.594.133/0001-19 • Tel: (11) 98126-2401 • rondageoqr@gmail.com
     </div>
-  </div>
-</div>
+  </main>
+</body>
+</html>
